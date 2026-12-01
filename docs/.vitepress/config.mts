@@ -21,6 +21,20 @@ function mdItems(dir: string, urlPrefix: string, desc = false) {
 const dayItems = mdItems('days', '/days/', true)
 const weekItems = mdItems('weeks', '/weeks/')
 
+// 生成日页面清单（供 DayNav / WeekDays 组件使用；新日卡生成后重启 dev 即刷新）
+const daysDir = path.join(docsRoot, 'days')
+if (fs.existsSync(daysDir)) {
+  const dayFiles = fs
+    .readdirSync(daysDir)
+    .filter((f) => /^\d{4}-\d{2}-\d{2}\.md$/.test(f))
+    .map((f) => f.replace(/\.md$/, ''))
+    .sort()
+  fs.writeFileSync(
+    path.join(docsRoot, 'public/data/days.json'),
+    JSON.stringify(dayFiles, null, 2) + '\n',
+  )
+}
+
 export default defineConfig({
   title: 'AIFS3 · AI 应用开发上岸之旅',
   description: 'Java 后端 → AI 应用工程师：5 个月学习系统（2026.12 – 2027.5）',

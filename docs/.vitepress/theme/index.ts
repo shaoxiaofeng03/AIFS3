@@ -2,6 +2,8 @@ import DefaultTheme from 'vitepress/theme'
 import type { Theme } from 'vitepress'
 import Heatmap from './components/Heatmap.vue'
 import Checkin from './components/Checkin.vue'
+import DayNav from './components/DayNav.vue'
+import WeekDays from './components/WeekDays.vue'
 import './custom.css'
 
 export default {
@@ -9,5 +11,7 @@ export default {
   enhanceApp({ app }) {
     app.component('Heatmap', Heatmap)
     app.component('Checkin', Checkin)
+    app.component('DayNav', DayNav)
+    app.component('WeekDays', WeekDays)
   },
 } satisfies Theme
