@@ -1,0 +1,63 @@
+import { defineConfig } from 'vitepress'
+import fs from 'node:fs'
+import path from 'node:path'
+import { localApi } from './plugins/local-api'
+
+const docsRoot = path.resolve(process.cwd(), 'docs')
+
+/** 扫描目录自动生成侧边栏（新增周/日页面后重启 dev 即可看到） */
+function mdItems(dir: string, urlPrefix: string, desc = false) {
+  const full = path.join(docsRoot, dir)
+  if (!fs.existsSync(full)) return []
+  const files = fs.readdirSync(full).filter((f) => f.endsWith('.md'))
+  files.sort()
+  if (desc) files.reverse()
+  return files.map((f) => ({
+    text: f.replace(/\.md$/, ''),
+    link: `${urlPrefix}${f.replace(/\.md$/, '')}`,
+  }))
+}
+
+const dayItems = mdItems('days', '/days/', true)
+const weekItems = mdItems('weeks', '/weeks/')
+
+export default defineConfig({
+  title: 'AIFS3 · AI 应用开发上岸之旅',
+  description: 'Java 后端 → AI 应用工程师：5 个月学习系统（2026.12 – 2027.5）',
+  lang: 'zh-CN',
+  cleanUrls: true,
+  lastUpdated: true,
+  ignoreDeadLinks: true,
+  vite: {
+    plugins: [localApi(path.join(docsRoot, 'public/data/checkin.json'))],
+  },
+  themeConfig: {
+    nav: [
+      { text: '首页', link: '/' },
+      { text: '路线图', link: '/roadmap' },
+      { text: '每周计划', link: weekItems[0]?.link ?? '/weeks/week-01' },
+      { text: '每日任务', link: dayItems[0]?.link ?? '/days/2026-12-01' },
+      { text: '资源手册', link: '/handbook' },
+    ],
+    sidebar: {
+      '/weeks/': [{ text: '每周计划', items: weekItems }],
+      '/days/': [{ text: '每日任务', items: dayItems }],
+    },
+    outline: { label: '本页目录', level: [2, 3] },
+    docFooter: { prev: '上一页', next: '下一页' },
+    lastUpdatedText: '最后更新',
+    search: {
+      provider: 'local',
+      options: {
+        translations: {
+          button: { buttonText: '搜索', buttonAriaLabel: '搜索' },
+          modal: {
+            noResultsText: '无结果',
+            resetButtonTitle: '清除',
+            footer: { selectText: '选择', navigateText: '切换', closeText: '关闭' },
+          },
+        },
+      },
+    },
+  },
+})

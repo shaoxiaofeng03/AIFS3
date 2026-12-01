@@ -1,0 +1,150 @@
+/* ===== 热力图 ===== */
+.heatmap-wrap {
+  margin: 16px 0;
+}
+.hm-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--vp-c-text-2);
+}
+.hm-stats b {
+  color: var(--vp-c-brand-1);
+  font-size: 16px;
+}
+.hm-goal {
+  margin-left: auto;
+  font-size: 12px;
+}
+.hm-scroll {
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.hm-months {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 4px;
+}
+.hm-month {
+  width: 13px;
+  flex: none;
+  font-size: 11px;
+  color: var(--vp-c-text-3);
+  white-space: nowrap;
+  overflow: visible;
+}
+.hm-grid {
+  display: flex;
+  gap: 3px;
+}
+.hm-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.hm-cell {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  border-radius: 2px;
+  background: var(--vp-c-default-soft);
+  outline: 1px solid rgba(128, 128, 128, 0.12);
+}
+.hm-cell.out {
+  visibility: hidden;
+}
+.hm-cell.future {
+  opacity: 0.45;
+}
+.hm-cell.l1 { background: #9be9a8; }
+.hm-cell.l2 { background: #40c463; }
+.hm-cell.l3 { background: #30a14e; }
+.hm-cell.l4 { background: #216e39; }
+.dark .hm-cell.l1 { background: #0e4429; }
+.dark .hm-cell.l2 { background: #006d32; }
+.dark .hm-cell.l3 { background: #26a641; }
+.dark .hm-cell.l4 { background: #39d353; }
+.hm-legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--vp-c-text-3);
+}
+
+/* ===== 打卡卡片 ===== */
+.checkin-card {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin: 16px 0;
+  background: var(--vp-c-bg-soft);
+  max-width: 560px;
+}
+.ci-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+.ci-saved {
+  font-size: 12px;
+  color: #30a14e;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+.ci-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+  font-size: 14px;
+}
+.ci-row > label:first-child {
+  width: 130px;
+  flex: none;
+  color: var(--vp-c-text-2);
+}
+.ci-row input[type='number'],
+.ci-row input[type='text'] {
+  flex: 1;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  padding: 6px 10px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  font-size: 14px;
+}
+.ci-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.ci-btn {
+  border: none;
+  border-radius: 6px;
+  padding: 7px 20px;
+  background: var(--vp-c-brand-1);
+  color: var(--vp-c-white);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.ci-btn:hover {
+  background: var(--vp-c-brand-2);
+}
+.ci-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.ci-msg {
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+}
