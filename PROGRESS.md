@@ -30,6 +30,11 @@
 - 验收：能跑通调用；能口头解释 messages 数组各 role 的作用、usage 里每个字段含义
 - 明日预告（Day 2）：Python 流式输出（stream）逐块打印 + 多轮对话 messages 管理（修订：Java 暂不接触，全程 Python 主线）
 
-**完成情况**：（待填写）
-**卡点**：（待填写）
-**明日补**：（待填写）
+**进展记录**：
+- 供应商确定：通义 MaaS token-plan，OpenAI 兼容端点（/compatible-mode/v1），SDK=openai，实验模型 qwen3.8-flash
+- uv 项目已建于 code/day01/（包结构，实验脚本放根目录用 uv run 跑）；openai+anthropic SDK 已装
+- 教练已用 curl 验证端点连通、key 有效、模型列表与最小调用成功
+
+**完成情况**：✅ 打卡 120min。hello.py 跑通（qwen3.8-flash + system prompt），key 走环境变量；观察到"无状态，输入影响输出"。
+**卡点**：无明显卡点；system message 位置需调整到 messages 数组首位。
+**明日补**：① 同一问题问两遍对比 usage（2min）；② Day 2 流式输出 + 多轮对话管理。
