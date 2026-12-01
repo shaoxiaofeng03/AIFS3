@@ -38,3 +38,22 @@
 **完成情况**：✅ 打卡 120min。hello.py 跑通（qwen3.8-flash + system prompt），key 走环境变量；观察到"无状态，输入影响输出"。
 **卡点**：无明显卡点；system message 位置需调整到 messages 数组首位。
 **明日补**：① 同一问题问两遍对比 usage（2min）；② Day 2 流式输出 + 多轮对话管理。
+
+---
+
+## 2026-12-02（Day 2）
+
+**今日任务卡**
+- 目标：看懂流式为什么快；亲手实现多轮对话；观察 token 随轮数增长
+- 概念（30min）：流式传输与首字延迟；多轮对话=重发全部历史（无状态的推论）；成本随轮数增长
+- 动手（90min）：
+  1. 新建 `code/day02`（uv init + uv add openai + 独立 .vscode/settings.json）
+  2. `stream_chat.py`：stream=True 逐块打印，记录首字时间，与非流式对比
+  3. `chat_cli.py`：维护 messages 列表的 CLI 多轮对话，每轮打印 prompt_tokens
+  4. 对照实验：流式 vs 非流式的时间数据填入笔记区
+- 验收：流式逐块可见；连续聊 3 轮；能讲清为什么重发历史、assistant 消息从哪来
+- 详细卡：`docs/days/2026-12-02.md`
+
+**完成情况**：（待填写）
+**卡点**：（待填写）
+**明日补**：（待填写）
