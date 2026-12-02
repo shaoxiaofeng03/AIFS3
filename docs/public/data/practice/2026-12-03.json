@@ -17,7 +17,12 @@
       "id": "d3-q2",
       "type": "choice",
       "question": "temperature 参数主要影响什么？",
-      "options": ["输出长度", "输出的随机性/发散程度", "输入 token 数", "重试次数"],
+      "options": [
+        "输出长度",
+        "输出的随机性/发散程度",
+        "输入 token 数",
+        "重试次数"
+      ],
       "answer": 1,
       "explanation": "temperature 越低越确定（0 接近贪心），越高越发散随机。"
     },
@@ -25,7 +30,12 @@
       "id": "d3-q3",
       "type": "choice",
       "question": "收到 429（限流）错误，正确的处理方式是？",
-      "options": ["立即无限重试", "按指数退避等待后重试", "直接放弃任务", "换掉模型的名字"],
+      "options": [
+        "立即无限重试",
+        "按指数退避等待后重试",
+        "直接放弃任务",
+        "换掉模型的名字"
+      ],
       "answer": 1,
       "explanation": "429 表示请求过多，应立即停一下，按指数退避重试；硬刷会加剧限流。"
     },
@@ -54,7 +64,12 @@
       "type": "fill",
       "question": "重试等待时间随失败次数指数增长的策略叫 ____",
       "answer": "指数退避",
-      "accept": ["指数退避重试", "exponentialbackoff", "exponential backoff", "backoff"],
+      "accept": [
+        "指数退避重试",
+        "exponentialbackoff",
+        "exponential backoff",
+        "backoff"
+      ],
       "explanation": "第 n 次等待约 2ⁿ 秒（1s、2s、4s…），避免雪崩式重试。"
     },
     {
@@ -74,5 +89,46 @@
       "explanation": "few-shot 示例按 user → assistant 成对出现，最后再放本次 user 输入。"
     }
   ],
-  "records": {}
+  "records": {
+    "d3-q1": {
+      "value": 1,
+      "correct": true,
+      "submittedAt": "2026-12-02T11:50:46.207Z"
+    },
+    "d3-q2": {
+      "value": 1,
+      "correct": true,
+      "submittedAt": "2026-12-02T11:50:46.207Z"
+    },
+    "d3-q3": {
+      "value": 1,
+      "correct": true,
+      "submittedAt": "2026-12-02T11:50:46.207Z"
+    },
+    "d3-q4": {
+      "value": 1,
+      "correct": true,
+      "submittedAt": "2026-12-02T11:50:46.207Z"
+    },
+    "d3-q5": {
+      "value": "system",
+      "correct": true,
+      "submittedAt": "2026-12-02T11:50:46.207Z"
+    },
+    "d3-q6": {
+      "value": "指数退避",
+      "correct": true,
+      "submittedAt": "2026-12-02T11:50:46.208Z"
+    },
+    "d3-q7": {
+      "value": "",
+      "correct": false,
+      "submittedAt": "2026-12-02T11:50:46.208Z"
+    },
+    "d3-q8": {
+      "value": "few-shot",
+      "correct": false,
+      "submittedAt": "2026-12-02T11:50:46.208Z"
+    }
+  }
 }

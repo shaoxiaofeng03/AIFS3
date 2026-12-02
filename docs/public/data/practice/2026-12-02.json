@@ -239,9 +239,9 @@
       "submittedAt": "2026-12-02T06:07:26.091Z"
     },
     "ai-1796181900809-6": {
-      "value": "catch",
-      "correct": false,
-      "submittedAt": "2026-12-02T06:07:26.091Z"
+      "value": "except",
+      "correct": true,
+      "submittedAt": "2026-12-02T11:51:44.814Z"
     },
     "ai-1796181900809-7": {
       "value": "for",

@@ -74,6 +74,6 @@
 - 补欠账：Day2 对照实验时间数据；Day1 错题 q6/q7 重做（可选）
 - 详细卡：`docs/days/2026-12-03.md`
 
-**完成情况**：（待填写）
-**卡点**：（待填写）
-**明日补**：（待填写）
+**完成情况**：✅ 打卡 120min（12-02 晚提前完成 12-03 的活）。prompt_lab.py（零样本/角色/few-shot + 温度扫描）与 error_lab.py（safe_call：超时+退避+错误分类+mock 429）均完成并实测；发现错误 model 实际返回 404、SDK 依赖 httpx2 两个真实细节。
+**卡点**：练习 q7（RateLimitError）空着、q8（few-shot 示例 role）答错，已列为复习点。
+**明日补**：Day2 对照实验时间数据；Day1 q6/q7 重做；Day 4 代码整理日（收拢 llm_client）。

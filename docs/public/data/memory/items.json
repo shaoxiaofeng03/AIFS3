@@ -370,5 +370,18 @@
     ],
     "day": "2026-12-03",
     "id": "m-029"
+  },
+  {
+    "id": "m-030",
+    "phase": "12月 · LLM基础",
+    "topic": "错题沉淀",
+    "kind": "concept",
+    "front": "[12-03] 补全 few-shot 示例中「示例输入」的角色：",
+    "back": "正确答案：user\nfew-shot 示例按 user → assistant 成对出现，最后再放本次 user 输入。",
+    "keywords": [
+      "user"
+    ],
+    "day": "2026-12-03",
+    "createdAt": "2026-12-02T11:50:57.847Z"
   }
 ]

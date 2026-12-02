@@ -1,0 +1,23 @@
+[project]
+name = "day03"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "sky", email = "shaoxiaofeng0322@163.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "openai>=3.62.0",
+]
+
+[project.scripts]
+day03 = "day03:main"
+
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
