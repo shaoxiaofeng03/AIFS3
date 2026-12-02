@@ -158,6 +158,26 @@ const filtered = computed(() =>
     .filter((i) => !keyword.value || (i.front + i.back).toLowerCase().includes(keyword.value.toLowerCase())),
 )
 
+const TOPIC_ORDER = ['基础概念', 'Python基础', 'Python工具', '代码片段']
+
+const grouped = computed(() => {
+  const map = new Map<string, Item[]>()
+  for (const i of filtered.value) {
+    const t = i.topic || '未分类'
+    if (!map.has(t)) map.set(t, [])
+    map.get(t)!.push(i)
+  }
+  const keys = [...map.keys()].sort((a, b) => {
+    const ia = TOPIC_ORDER.indexOf(a)
+    const ib = TOPIC_ORDER.indexOf(b)
+    if (ia !== -1 && ib !== -1) return ia - ib
+    if (ia !== -1) return -1
+    if (ib !== -1) return 1
+    return a.localeCompare(b)
+  })
+  return keys.map((topic) => ({ topic, list: map.get(topic)! }))
+})
+
 const stats = computed(() => {
   let known = 0
   let fuzzy = 0
@@ -232,38 +252,44 @@ function resetDay() {
     </div>
 
     <div v-if="!filtered.length" class="notes-empty">没有符合条件的记忆条目。</div>
-    <div class="mem-grid">
-      <div v-for="i in filtered" :key="i.id" class="mem-card" :class="`st-${statusOf(i)}`">
-        <div class="mem-card-head">
-          <span class="mem-kind">{{ i.kind === 'concept' ? '概念' : i.kind === 'command' ? '命令' : '代码' }}</span>
-          <span class="mem-topic">{{ i.topic }}<template v-if="i.day"> · {{ i.day.slice(5) }}</template></span>
-          <span class="mem-st">{{ label(statusOf(i)) }}</span>
-        </div>
-        <div class="mem-front">{{ i.front }}</div>
+    <template v-for="g in grouped" :key="g.topic">
+      <h3 class="mem-section">
+        {{ g.topic }}
+        <span class="mem-section-count">{{ g.list.length }}</span>
+      </h3>
+      <div class="mem-grid">
+        <div v-for="i in g.list" :key="i.id" class="mem-card" :class="`st-${statusOf(i)}`">
+          <div class="mem-card-head">
+            <span class="mem-kind">{{ i.kind === 'concept' ? '概念' : i.kind === 'command' ? '命令' : '代码' }}</span>
+            <span class="mem-topic"><template v-if="i.day">{{ i.day.slice(5) }}</template></span>
+            <span class="mem-st">{{ label(statusOf(i)) }}</span>
+          </div>
+          <div class="mem-front">{{ i.front }}</div>
 
-        <div class="mem-answer">
-          <input
-            v-model="inputs[i.id]"
-            class="pq-input"
-            placeholder="写出你的答案，答对自动判定"
-            :disabled="attempts[i.id]?.done"
-            @keydown.enter="submitAnswer(i)"
-          />
-          <button v-if="!attempts[i.id]?.done" class="ci-btn sm" :disabled="!inputs[i.id]?.trim()" @click="submitAnswer(i)">
-            提交答案
-          </button>
-          <button v-else class="ci-btn ghost sm" @click="retryItem(i)">再试一次</button>
-          <button class="ci-btn ghost sm" @click="revealed[i.id] = !revealed[i.id]">
-            {{ revealed[i.id] ? '收起答案' : '看答案' }}
-          </button>
-        </div>
+          <div class="mem-answer">
+            <input
+              v-model="inputs[i.id]"
+              class="pq-input"
+              placeholder="写出你的答案，答对自动判定"
+              :disabled="attempts[i.id]?.done"
+              @keydown.enter="submitAnswer(i)"
+            />
+            <button v-if="!attempts[i.id]?.done" class="ci-btn sm" :disabled="!inputs[i.id]?.trim()" @click="submitAnswer(i)">
+              提交答案
+            </button>
+            <button v-else class="ci-btn ghost sm" @click="retryItem(i)">再试一次</button>
+            <button class="ci-btn ghost sm" @click="revealed[i.id] = !revealed[i.id]">
+              {{ revealed[i.id] ? '收起答案' : '看答案' }}
+            </button>
+          </div>
 
-        <div v-if="attempts[i.id]?.done" class="mem-result" :class="attempts[i.id]?.correct ? 'ok' : 'bad'">
-          {{ attempts[i.id]?.correct ? (attempts[i.id]?.misses ? '✓ 对了（试错后答对 → 模糊）' : '✓ 一次答对 → 掌握') : '✗ 再想想，答案如下' }}
-        </div>
+          <div v-if="attempts[i.id]?.done" class="mem-result" :class="attempts[i.id]?.correct ? 'ok' : 'bad'">
+            {{ attempts[i.id]?.correct ? (attempts[i.id]?.misses ? '✓ 对了（试错后答对 → 模糊）' : '✓ 一次答对 → 掌握') : '✗ 再想想，答案如下' }}
+          </div>
 
-        <div v-if="revealed[i.id]" class="mem-back">{{ i.back }}</div>
+          <div v-if="revealed[i.id]" class="mem-back">{{ i.back }}</div>
+        </div>
       </div>
-    </div>
+    </template>
   </div>
 </template>

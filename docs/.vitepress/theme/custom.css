@@ -452,6 +452,22 @@ textarea.mem-add-full {
   color: var(--vp-c-text-1);
 }
 .mem-search { width: 160px; }
+.mem-section {
+  margin: 18px 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  font-size: 15px;
+  font-weight: 600;
+}
+.mem-section-count {
+  margin-left: 6px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--vp-c-text-3);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 999px;
+  padding: 0 8px;
+}
 .mem-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
