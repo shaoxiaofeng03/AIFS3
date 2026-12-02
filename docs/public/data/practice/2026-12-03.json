@@ -1,0 +1,78 @@
+{
+  "questions": [
+    {
+      "id": "d3-q1",
+      "type": "choice",
+      "question": "few-shot 示例的主要作用是？",
+      "options": [
+        "让模型记住外部事实",
+        "通过输入→输出示例引导输出的格式与风格",
+        "降低调用费用",
+        "加快首字响应速度"
+      ],
+      "answer": 1,
+      "explanation": "示例比抽象描述更能让模型对齐格式、语气和边界。"
+    },
+    {
+      "id": "d3-q2",
+      "type": "choice",
+      "question": "temperature 参数主要影响什么？",
+      "options": ["输出长度", "输出的随机性/发散程度", "输入 token 数", "重试次数"],
+      "answer": 1,
+      "explanation": "temperature 越低越确定（0 接近贪心），越高越发散随机。"
+    },
+    {
+      "id": "d3-q3",
+      "type": "choice",
+      "question": "收到 429（限流）错误，正确的处理方式是？",
+      "options": ["立即无限重试", "按指数退避等待后重试", "直接放弃任务", "换掉模型的名字"],
+      "answer": 1,
+      "explanation": "429 表示请求过多，应立即停一下，按指数退避重试；硬刷会加剧限流。"
+    },
+    {
+      "id": "d3-q4",
+      "type": "choice",
+      "question": "收到 400（无效请求）通常意味着？",
+      "options": [
+        "网络抖动，重试即可",
+        "请求参数或格式有误，应先修正请求，重试无意义",
+        "服务器过载",
+        "token 用完了"
+      ],
+      "answer": 1,
+      "explanation": "400 是客户端错误：参数/格式/模型名不对，重试不会变好。"
+    },
+    {
+      "id": "d3-q5",
+      "type": "fill",
+      "question": "设定助手长期行为与约束的消息角色是 ____",
+      "answer": "system",
+      "explanation": "system 消息放在 messages 首位，定义角色、风格、约束。"
+    },
+    {
+      "id": "d3-q6",
+      "type": "fill",
+      "question": "重试等待时间随失败次数指数增长的策略叫 ____",
+      "answer": "指数退避",
+      "accept": ["指数退避重试", "exponentialbackoff", "exponential backoff", "backoff"],
+      "explanation": "第 n 次等待约 2ⁿ 秒（1s、2s、4s…），避免雪崩式重试。"
+    },
+    {
+      "id": "d3-q7",
+      "type": "code",
+      "question": "补全：捕获限流异常（OpenAI SDK）",
+      "code": "try:\n    resp = client.chat.completions.create(...)\nexcept openai.____Error:\n    # 429：退避后重试",
+      "answer": "RateLimit",
+      "explanation": "429 对应 openai.RateLimitError。"
+    },
+    {
+      "id": "d3-q8",
+      "type": "code",
+      "question": "补全 few-shot 示例中「示例输入」的角色：",
+      "code": "messages = [\n    {\"role\": \"system\", \"content\": \"把技术说明改写成要点\"},\n    {\"role\": \"____\", \"content\": \"（示例输入）原文……\"},\n    {\"role\": \"assistant\", \"content\": \"1. 要点一\\n2. 要点二\"},\n    {\"role\": \"user\", \"content\": \"（本次输入）原文……\"},\n]",
+      "answer": "user",
+      "explanation": "few-shot 示例按 user → assistant 成对出现，最后再放本次 user 输入。"
+    }
+  ],
+  "records": {}
+}

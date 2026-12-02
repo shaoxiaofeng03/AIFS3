@@ -212,6 +212,46 @@
       "value": "assistant",
       "correct": true,
       "submittedAt": "2026-12-02T02:58:50.918Z"
+    },
+    "ai-1796181900809-1": {
+      "value": 0,
+      "correct": true,
+      "submittedAt": "2026-12-02T06:07:26.090Z"
+    },
+    "ai-1796181900809-2": {
+      "value": 0,
+      "correct": true,
+      "submittedAt": "2026-12-02T06:07:26.090Z"
+    },
+    "ai-1796181900809-3": {
+      "value": 0,
+      "correct": true,
+      "submittedAt": "2026-12-02T06:07:26.091Z"
+    },
+    "ai-1796181900809-4": {
+      "value": 0,
+      "correct": true,
+      "submittedAt": "2026-12-02T06:07:26.091Z"
+    },
+    "ai-1796181900809-5": {
+      "value": "def",
+      "correct": true,
+      "submittedAt": "2026-12-02T06:07:26.091Z"
+    },
+    "ai-1796181900809-6": {
+      "value": "catch",
+      "correct": false,
+      "submittedAt": "2026-12-02T06:07:26.091Z"
+    },
+    "ai-1796181900809-7": {
+      "value": "for",
+      "correct": true,
+      "submittedAt": "2026-12-02T06:07:26.091Z"
+    },
+    "ai-1796181900809-8": {
+      "value": "{name}",
+      "correct": true,
+      "submittedAt": "2026-12-02T06:07:26.091Z"
     }
   }
 }

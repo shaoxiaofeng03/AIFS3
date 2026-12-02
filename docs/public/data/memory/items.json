@@ -278,5 +278,97 @@
     ],
     "day": "2026-12-01",
     "createdAt": "2026-12-02T05:54:14.748Z"
+  },
+  {
+    "id": "m-023",
+    "phase": "12月 · LLM基础",
+    "topic": "错题沉淀",
+    "kind": "concept",
+    "front": "[12-02] 捕获异常：try / ____ / finally",
+    "back": "正确答案：except\ntry 包裹可能出错的代码，except 捕获异常。",
+    "keywords": [
+      "except"
+    ],
+    "day": "2026-12-02",
+    "createdAt": "2026-12-02T06:07:35.620Z"
+  },
+  {
+    "phase": "12月 · LLM基础",
+    "topic": "Prompt工程",
+    "kind": "concept",
+    "front": "few-shot（少样本示例）怎么用？作用是什么？",
+    "back": "在 messages 里放 1–3 组「user 示例输入 → assistant 示例输出」，用示例引导格式、语气与边界。",
+    "keywords": [
+      "few",
+      "示例"
+    ],
+    "day": "2026-12-03",
+    "id": "m-024"
+  },
+  {
+    "phase": "12月 · LLM基础",
+    "topic": "Prompt工程",
+    "kind": "concept",
+    "front": "temperature 参数控制什么？0 和高值分别是什么效果？",
+    "back": "控制输出随机性：0 接近确定性（同样输入更稳定），值越高越发散随机。",
+    "keywords": [
+      "temperature",
+      "随机"
+    ],
+    "day": "2026-12-03",
+    "id": "m-025"
+  },
+  {
+    "phase": "12月 · LLM基础",
+    "topic": "Prompt工程",
+    "kind": "concept",
+    "front": "system prompt 的作用是什么？应该放在哪？",
+    "back": "定义助手的角色、风格与约束；作为 messages 数组的第一条（role=system）。",
+    "keywords": [
+      "system",
+      "角色"
+    ],
+    "day": "2026-12-03",
+    "id": "m-026"
+  },
+  {
+    "phase": "12月 · LLM基础",
+    "topic": "工程化",
+    "kind": "concept",
+    "front": "LLM API 常见错误怎么处理？429 / 400 / 5xx / 超时",
+    "back": "429 限流 → 退避重试；400 请求错误 → 修正请求，不重试；5xx / 超时 / 网络错误 → 可重试。",
+    "keywords": [
+      "429",
+      "400",
+      "5xx"
+    ],
+    "day": "2026-12-03",
+    "id": "m-027"
+  },
+  {
+    "phase": "12月 · LLM基础",
+    "topic": "工程化",
+    "kind": "concept",
+    "front": "指数退避是什么？为什么要用它？",
+    "back": "重试等待时间随次数按 2ⁿ 增长（1s、2s、4s…），避免限流或故障时重试风暴把服务打垮。",
+    "keywords": [
+      "退避",
+      "backoff"
+    ],
+    "day": "2026-12-03",
+    "id": "m-028"
+  },
+  {
+    "phase": "12月 · LLM基础",
+    "topic": "代码片段",
+    "kind": "code",
+    "front": "OpenAI SDK 设置超时和最大重试次数的参数？",
+    "back": "OpenAI(..., timeout=30, max_retries=2)",
+    "keywords": [
+      "timeout",
+      "maxretries"
+    ],
+    "day": "2026-12-03",
+    "id": "m-029"
   }
 ]
