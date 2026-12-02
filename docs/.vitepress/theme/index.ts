@@ -5,6 +5,9 @@ import Checkin from './components/Checkin.vue'
 import DayNav from './components/DayNav.vue'
 import WeekDays from './components/WeekDays.vue'
 import DayNotes from './components/DayNotes.vue'
+import DayPractice from './components/DayPractice.vue'
+import DayMemory from './components/DayMemory.vue'
+import MemoryBoard from './components/MemoryBoard.vue'
 import './custom.css'
 
 export default {
@@ -15,5 +18,8 @@ export default {
     app.component('DayNav', DayNav)
     app.component('WeekDays', WeekDays)
     app.component('DayNotes', DayNotes)
+    app.component('DayPractice', DayPractice)
+    app.component('DayMemory', DayMemory)
+    app.component('MemoryBoard', MemoryBoard)
   },
 } satisfies Theme

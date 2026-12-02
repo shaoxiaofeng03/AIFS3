@@ -21,10 +21,14 @@ description: 提前生成明日任务卡（docs/days/明天日期.md）
    - **明日预告**
    - **笔记区**（留空待填）
    - **随手记**：`<DayNotes date="<明天日期>" />`
+   - **今日练习**：`<DayPractice date="<明天日期>" />`
+   - **今日记忆**：`<DayMemory date="<明天日期>" />`
    - **代码产物**列表
    - 末尾 `<Checkin date="<明天日期>" />`
-5. 在 `PROGRESS.md` 追加明天的条目（任务卡摘要 + 待填写）；若条目已存在，只更新未填部分，不重复追加。
-6. 不改动今天的内容，不提前填写明天的学习记录。
+5. 生成明天练习：写 `docs/public/data/practice/<明天日期>.json`，8 题（4 单选 + 2 填空 + 2 代码填空），紧扣明天概念，带 explanation；若已存在只补题、不覆盖 records。
+6. 追加明天记忆条目：向 `docs/public/data/memory/items.json` 追加 3–6 条（concept/command/code），带 phase/topic/kind/day 字段，按 front 去重，id 用 m- 前缀自增。
+7. 在 `PROGRESS.md` 追加明天的条目（任务卡摘要 + 待填写）；若条目已存在，只更新未填部分，不重复追加。
+8. 不改动今天的内容，不提前填写明天的学习记录。
 
 ## 回复要求
 

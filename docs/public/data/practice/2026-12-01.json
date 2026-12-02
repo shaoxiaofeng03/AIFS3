@@ -1,0 +1,78 @@
+{
+  "questions": [
+    {
+      "id": "d1-q1",
+      "type": "choice",
+      "question": "大模型 API 的\"无状态\"指的是什么？",
+      "options": [
+        "模型会记住你之前说过的话",
+        "每次请求只依据本次传入的 messages，模型不保存任何会话",
+        "服务器不会记录请求日志",
+        "同样的输入每次都会得到相同回答"
+      ],
+      "answer": 1,
+      "explanation": "无状态意味着服务端不保存会话；所谓\"记忆\"是客户端每轮重发历史。"
+    },
+    {
+      "id": "d1-q2",
+      "type": "choice",
+      "question": "usage.prompt_tokens 包含哪些内容？",
+      "options": ["只有本轮问题", "system + 全部历史 + 本轮问题", "只有模型的输出", "系统预留的固定额度"],
+      "answer": 1,
+      "explanation": "prompt_tokens 是本次请求的完整输入：system、历史对话、本轮问题都算。"
+    },
+    {
+      "id": "d1-q3",
+      "type": "choice",
+      "question": "为什么一句很短的中文问题会有几十个 prompt_tokens？",
+      "options": [
+        "供应商虚标计费",
+        "输入里除了你看到的文字，还有 system 设定等结构性 token",
+        "中文每个字固定 10 个 token",
+        "模型随机计算"
+      ],
+      "answer": 1,
+      "explanation": "输入包括 system 消息、消息结构（role 等）的序列化开销；token 也不是按字数算。"
+    },
+    {
+      "id": "d1-q4",
+      "type": "choice",
+      "question": "system message 放在 messages 数组的什么位置最规范？",
+      "options": ["最后一条", "第一条", "中间", "任意位置都完全等价"],
+      "answer": 1,
+      "explanation": "system 应放首位，语义上系统设定先于对话；部分供应商也会按顺序校验。"
+    },
+    {
+      "id": "d1-q5",
+      "type": "fill",
+      "question": "OpenAI 兼容端点初始化时，指定服务地址的参数名是 ____",
+      "answer": "base_url",
+      "accept": ["base_url=", "baseurl"],
+      "explanation": "OpenAI SDK 通过 base_url 指向兼容服务地址。"
+    },
+    {
+      "id": "d1-q6",
+      "type": "fill",
+      "question": "打印本次生成的 token 数量：resp.usage.____",
+      "answer": "completion_tokens",
+      "explanation": "completion_tokens 是生成部分，prompt_tokens 是输入部分。"
+    },
+    {
+      "id": "d1-q7",
+      "type": "code",
+      "question": "补全客户端初始化（指向兼容端点）：",
+      "code": "client = OpenAI(\n    api_key=os.environ[\"QWEN_API_KEY\"],\n    ____=\"https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1\",\n)",
+      "answer": "base_url",
+      "explanation": "base_url 指定兼容端点地址，SDK 会在其后拼接 /chat/completions。"
+    },
+    {
+      "id": "d1-q8",
+      "type": "code",
+      "question": "补全 system 消息的 role：",
+      "code": "messages = [\n    {\"role\": \"____\", \"content\": \"你是只用一句话回答的助手\"},\n    {\"role\": \"user\", \"content\": \"什么是 token？\"},\n]",
+      "answer": "system",
+      "explanation": "system 用于设定助手的长期行为，放在 messages 第一位。"
+    }
+  ],
+  "records": {}
+}
