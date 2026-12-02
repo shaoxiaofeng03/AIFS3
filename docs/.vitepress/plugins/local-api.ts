@@ -120,6 +120,35 @@ export function localApi(dataFile: string): Plugin {
       // ===== 练习 =====
       server.middlewares.use('/api/practice', (req, res) => {
         const url = new URL(req.url || '/', 'http://localhost')
+        // 练习索引：所有日期的统计 + 错题（供历史列表与错题本）
+        if (url.pathname === '/index') {
+          try {
+            const files = fs
+              .readdirSync(practiceDir)
+              .filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
+              .sort()
+            const out = files.map((f) => {
+              const date = f.replace(/\.json$/, '')
+              const j = readJson<any>(path.join(practiceDir, f), {})
+              const qs = j.questions || []
+              const recs = j.records || {}
+              const wrong = qs
+                .filter((q: any) => recs[q.id] && recs[q.id].correct === false)
+                .map((q: any) => ({ q, record: recs[q.id] }))
+              return {
+                date,
+                total: qs.length,
+                answered: Object.keys(recs).length,
+                correct: Object.values(recs).filter((r: any) => r && r.correct).length,
+                wrong,
+              }
+            })
+            send(res, 200, out)
+          } catch {
+            send(res, 200, [])
+          }
+          return
+        }
         const date = url.searchParams.get('date') || ''
         if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
           send(res, 400, { error: 'date 必须为 YYYY-MM-DD' })
