@@ -112,6 +112,112 @@
   cursor: default;
 }
 
+/* ===== 随手记 ===== */
+.notes-card {
+  margin: 16px 0;
+}
+.notes-input {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: var(--vp-c-bg-soft);
+}
+.notes-types {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.notes-type {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 999px;
+  padding: 2px 12px;
+  font-size: 13px;
+  background: transparent;
+  color: var(--vp-c-text-2);
+  cursor: pointer;
+}
+.notes-type.active {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+}
+.notes-input textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  resize: vertical;
+}
+.notes-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+.notes-list {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.note-item {
+  border-left: 3px solid var(--vp-c-brand-1);
+  border-radius: 6px;
+  padding: 8px 12px;
+  background: var(--vp-c-bg-soft);
+}
+.note-item.t-knowledge { border-left-color: #3b82f6; }
+.note-item.t-question { border-left-color: #f59e0b; }
+.note-item.t-thought { border-left-color: #22c55e; }
+.note-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.note-type {
+  font-size: 12px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--vp-c-default-soft);
+  color: var(--vp-c-text-2);
+}
+.t-knowledge .note-type { color: #3b82f6; }
+.t-question .note-type { color: #d97706; }
+.t-thought .note-type { color: #16a34a; }
+.note-time {
+  font-size: 12px;
+  color: var(--vp-c-text-3);
+}
+.note-del {
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  color: var(--vp-c-text-3);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 0 4px;
+}
+.note-del:hover {
+  color: var(--vp-c-danger-1);
+}
+.note-text {
+  font-size: 14px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--vp-c-text-1);
+}
+.notes-empty {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--vp-c-text-3);
+}
+
 /* ===== 打卡卡片 ===== */
 .checkin-card {
   border: 1px solid var(--vp-c-divider);
