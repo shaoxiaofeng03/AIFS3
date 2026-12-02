@@ -21,8 +21,8 @@ description: 提前生成明日任务卡（docs/days/明天日期.md）
    - **明日预告**
    - **笔记区**（留空待填）`{#notes}`
    - **随手记**：`<DayNotes date="<明天日期>" />` `{#quick-notes}`
-   - **今日练习**：`<DayPractice date="<明天日期>" />` `{#practice}`
-   - **今日记忆**：`<DayMemory date="<明天日期>" />` `{#memory}`
+   - **今日练习**（独立页面入口）：`> 今日练习 · [去做题 →](/practice?date=<明天日期>)` `{#practice}`
+   - **今日记忆**（独立页面入口）：`> 今日记忆 · [去记忆中心 →](/memory?day=<明天日期>)` `{#memory}`
    - **代码产物**列表
    - 末尾 `<Checkin date="<明天日期>" />` `{#checkin}`
    - 各区块标题需带 `{#锚点}`，供顶部「本页跳转」下拉使用

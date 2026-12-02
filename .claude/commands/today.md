@@ -23,8 +23,8 @@ description: 生成今日详细学习任务卡（docs/days/YYYY-MM-DD.md）
    - **明日预告**
    - **笔记区**（留空待填）`{#notes}`
    - **随手记**组件：`<DayNotes date="YYYY-MM-DD" />` `{#quick-notes}`
-   - **今日练习**：`<DayPractice date="YYYY-MM-DD" />` `{#practice}`
-   - **今日记忆**：`<DayMemory date="YYYY-MM-DD" />` `{#memory}`
+   - **今日练习**（独立页面入口，不内嵌组件）：`> 今日练习 · [去做题 →](/practice?date=YYYY-MM-DD)` `{#practice}`
+   - **今日记忆**（独立页面入口，不内嵌组件）：`> 今日记忆 · [去记忆中心 →](/memory?day=YYYY-MM-DD)` `{#memory}`
    - **代码产物**列表
    - 末尾 `<Checkin date="YYYY-MM-DD" />` `{#checkin}`
    - 说明：各区块标题后的 `{#锚点}` 供日卡顶部「本页跳转」下拉使用，不要省略

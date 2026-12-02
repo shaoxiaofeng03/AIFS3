@@ -42,8 +42,8 @@ const recent = computed(() => [...days.value].sort().slice(-7))
       <div class="day-jump-menu">
         <a href="#notes">笔记区</a>
         <a href="#quick-notes">随手记</a>
-        <a href="#practice">今日练习</a>
-        <a href="#memory">今日记忆</a>
+        <a :href="`/practice?date=${current}`">今日练习 →</a>
+        <a :href="`/memory?day=${current}`">今日记忆 →</a>
         <a href="#checkin">今日打卡</a>
       </div>
     </details>
