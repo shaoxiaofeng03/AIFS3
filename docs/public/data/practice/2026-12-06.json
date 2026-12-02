@@ -1,0 +1,77 @@
+{
+  "questions": [
+    {
+      "id": "d6-q1",
+      "type": "choice",
+      "question": "大模型 API \"无状态\"意味着多轮对话的记忆靠什么？",
+      "options": [
+        "服务端会话缓存",
+        "每轮请求把全部历史 messages 重新发送",
+        "模型自动记住",
+        "客户端数据库"
+      ],
+      "answer": 1,
+      "explanation": "这是本周最核心的概念：记忆=重发历史。"
+    },
+    {
+      "id": "d6-q2",
+      "type": "choice",
+      "question": "流式输出主要优化的是？",
+      "options": ["总耗时", "首字延迟", "token 成本", "准确率"],
+      "answer": 1,
+      "explanation": "流式让用户更早看到内容，总耗时基本不变。"
+    },
+    {
+      "id": "d6-q3",
+      "type": "choice",
+      "question": "usage.completion_tokens 包含哪些？",
+      "options": [
+        "只有可见回答文本",
+        "生成的全部 token，含推理模型的 reasoning_tokens",
+        "system 消息",
+        "历史对话"
+      ],
+      "answer": 1,
+      "explanation": "推理模型的思考过程也计入生成并计费。"
+    },
+    {
+      "id": "d6-q4",
+      "type": "choice",
+      "question": "收到 429 限流的正确处理是？",
+      "options": ["立即无限重试", "指数退避等待后重试", "改 model 名", "忽略错误"],
+      "answer": 1,
+      "explanation": "429 可重试，但必须退避；400 才是不该重试的。"
+    },
+    {
+      "id": "d6-q5",
+      "type": "fill",
+      "question": "多轮历史里，模型上一轮回答的 role 是 ____",
+      "answer": "assistant",
+      "explanation": "user → assistant 成对回填，下一轮模型才能看到自己的回答。"
+    },
+    {
+      "id": "d6-q6",
+      "type": "fill",
+      "question": "流式 chunk 中正文的取值路径：chunk.choices[0].____.content",
+      "answer": "delta",
+      "explanation": "流式是增量 delta，非流式是 message。"
+    },
+    {
+      "id": "d6-q7",
+      "type": "code",
+      "question": "补全 few-shot 示例的输出消息角色：",
+      "code": "messages = [\n    {\"role\": \"user\", \"content\": \"（示例输入）……\"},\n    {\"role\": \"____\", \"content\": \"1. 要点一\\n2. 要点二\"},\n    {\"role\": \"user\", \"content\": \"（本次输入）……\"},\n]",
+      "answer": "assistant",
+      "explanation": "示例的输出来自 assistant 角色，最后一段 user 才是本次任务。"
+    },
+    {
+      "id": "d6-q8",
+      "type": "code",
+      "question": "补全：捕获限流异常",
+      "code": "try:\n    resp = client.chat.completions.create(...)\nexcept openai.____Error:\n    # 429：退避后重试",
+      "answer": "RateLimit",
+      "explanation": "429 对应 openai.RateLimitError；本周 Day3 练过。"
+    }
+  ],
+  "records": {}
+}

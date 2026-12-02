@@ -383,5 +383,184 @@
     ],
     "day": "2026-12-03",
     "createdAt": "2026-12-02T11:50:57.847Z"
+  },
+  {
+    "phase": "12月 · LLM基础",
+    "topic": "工程化",
+    "kind": "concept",
+    "front": "为什么把调用封装成 llm_client 模块？",
+    "back": "复用、供应商可替换（OpenAI 兼容协议）、便于测试（mock）；封装原则：一个函数只做一件事，重试/流式/多轮分别封装再组合。",
+    "keywords": [
+      "复用",
+      "封装",
+      "模块"
+    ],
+    "day": "2026-12-04",
+    "id": "m-031"
+  },
+  {
+    "phase": "12月 · LLM基础",
+    "topic": "Python基础",
+    "kind": "concept",
+    "front": "`if __name__ == \"__main__\":` 的作用？",
+    "back": "仅在直接运行该文件时执行这段代码；被 import 时不执行。__name__ 被 import 时是模块名。",
+    "keywords": [
+      "main"
+    ],
+    "day": "2026-12-04",
+    "id": "m-032"
+  },
+  {
+    "phase": "12月 · LLM基础",
+    "topic": "Python基础",
+    "kind": "command",
+    "front": "从模块导入函数的写法？",
+    "back": "from llm_client import safe_call, stream_chat",
+    "keywords": [
+      "import"
+    ],
+    "day": "2026-12-04",
+    "id": "m-033"
+  },
+  {
+    "phase": "12月 · LLM基础",
+    "topic": "工程化",
+    "kind": "concept",
+    "front": "openai SDK 一次调用的内部链路？",
+    "back": "create() 构造请求体 → httpx 发送 HTTP → 解析 JSON → 返回模型对象；SDK 自带 max_retries，自写重试前先关掉。",
+    "keywords": [
+      "httpx",
+      "请求"
+    ],
+    "day": "2026-12-04",
+    "id": "m-034"
+  },
+  {
+    "phase": "12月 · LLM基础",
+    "topic": "代码片段",
+    "kind": "code",
+    "front": "用生成器封装流式文本",
+    "back": "def stream_text(stream):\n    for chunk in stream:\n        piece = chunk.choices[0].delta.content\n        if piece:\n            yield piece",
+    "keywords": [
+      "yield"
+    ],
+    "day": "2026-12-04",
+    "id": "m-035"
+  },
+  {
+    "phase": "12月 · LLM基础",
+    "topic": "Vue",
+    "kind": "concept",
+    "front": "ref 和 reactive 的区别？",
+    "back": "ref 适合基本类型，脚本里用 .value；reactive 适合对象；模板里 ref 自动解包。",
+    "keywords": [
+      "ref",
+      "reactive"
+    ],
+    "day": "2026-12-05",
+    "id": "m-036"
+  },
+  {
+    "phase": "12月 · LLM基础",
+    "topic": "Vue",
+    "kind": "concept",
+    "front": "v-model 的本质是什么？",
+    "back": "语法糖：绑定 value 属性 + 监听 input 事件，实现双向绑定。",
+    "keywords": [
+      "v-model",
+      "input"
+    ],
+    "day": "2026-12-05",
+    "id": "m-037"
+  },
+  {
+    "phase": "12月 · LLM基础",
+    "topic": "Vue",
+    "kind": "concept",
+    "front": "v-for 为什么必须提供 key？",
+    "back": "key 是节点身份标识，帮助虚拟 DOM 在列表增删时正确复用节点，避免状态错乱。",
+    "keywords": [
+      "key",
+      "v-for"
+    ],
+    "day": "2026-12-05",
+    "id": "m-038"
+  },
+  {
+    "phase": "12月 · LLM基础",
+    "topic": "Vue",
+    "kind": "concept",
+    "front": "父子组件如何通信？",
+    "back": "props 向下传数据，emit 事件向上通知；父组件用 @事件名 监听。",
+    "keywords": [
+      "props",
+      "emit"
+    ],
+    "day": "2026-12-05",
+    "id": "m-039"
+  },
+  {
+    "phase": "12月 · LLM基础",
+    "topic": "代码片段",
+    "kind": "code",
+    "front": "Vue 3 创建响应式计数器",
+    "back": "import { ref } from 'vue'\nconst count = ref(0)",
+    "keywords": [
+      "ref("
+    ],
+    "day": "2026-12-05",
+    "id": "m-040"
+  },
+  {
+    "phase": "12月 · LLM基础",
+    "topic": "工程化",
+    "kind": "concept",
+    "front": "周复盘三步法？",
+    "back": "看数据（打卡率/练习正确率/记忆掌握率）→ 找 2–3 个具体薄弱点 → 定下周的具体动作（哪天补、怎么补）。",
+    "keywords": [
+      "数据",
+      "薄弱"
+    ],
+    "day": "2026-12-06",
+    "id": "m-041"
+  },
+  {
+    "phase": "12月 · LLM基础",
+    "topic": "工程化",
+    "kind": "concept",
+    "front": "间隔重复在记忆页怎么体现？",
+    "back": "模糊的条目明天优先出现；掌握满 7 天后重新进入待复习队列。",
+    "keywords": [
+      "间隔",
+      "复习"
+    ],
+    "day": "2026-12-06",
+    "id": "m-042"
+  },
+  {
+    "phase": "12月 · LLM基础",
+    "topic": "基础概念",
+    "kind": "concept",
+    "front": "本周主线（第 1 周）一句话总结？",
+    "back": "无状态→重发历史；流式优化首字延迟；tool use 由模型决策、你执行；429 退避、400 不重试。",
+    "keywords": [
+      "无状态",
+      "流式"
+    ],
+    "day": "2026-12-06",
+    "id": "m-043"
+  },
+  {
+    "phase": "12月 · LLM基础",
+    "topic": "工程化",
+    "kind": "concept",
+    "front": "高效复习的组合方式？",
+    "back": "速记扫读（周/专题）+ 错题重练 + 周测自检，三者交替，避免只看不练。",
+    "keywords": [
+      "速记",
+      "周测"
+    ],
+    "day": "2026-12-06",
+    "id": "m-044"
   }
 ]

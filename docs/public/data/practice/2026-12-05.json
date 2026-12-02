@@ -1,0 +1,79 @@
+{
+  "questions": [
+    {
+      "id": "d5-q1",
+      "type": "choice",
+      "question": "Vue 3 组合式 API 中创建响应式数据主要用？",
+      "options": ["ref / reactive", "state / props", "Model / View", "setState"],
+      "answer": 0,
+      "explanation": "ref 适合基本类型（.value），reactive 适合对象；模板里 ref 自动解包。"
+    },
+    {
+      "id": "d5-q2",
+      "type": "choice",
+      "question": "v-model 的本质是？",
+      "options": [
+        "绑定 value 属性 + 监听 input 事件",
+        "双向继承父组件数据",
+        "把变量变成全局变量",
+        "自动调用接口同步"
+      ],
+      "answer": 0,
+      "explanation": "v-model 是指令语法糖：:value 绑定值 + @input 更新值。"
+    },
+    {
+      "id": "d5-q3",
+      "type": "choice",
+      "question": "v-for 为什么必须提供 key？",
+      "options": [
+        "提高网络请求速度",
+        "帮助虚拟 DOM 正确复用与更新节点，避免状态错乱",
+        "让循环语法生效",
+        "是 Vue 2 的遗留要求，Vue 3 可省略"
+      ],
+      "answer": 1,
+      "explanation": "key 是节点的身份标识，列表增删时虚拟 DOM 据此精准复用。"
+    },
+    {
+      "id": "d5-q4",
+      "type": "choice",
+      "question": "父组件向子组件传数据用？",
+      "options": ["props", "emit", "provide 必须", "localStorage"],
+      "answer": 0,
+      "explanation": "props 向下传数据，emit 向上通知事件。"
+    },
+    {
+      "id": "d5-q5",
+      "type": "fill",
+      "question": "子组件通知父组件用 ____ 事件（关键字）",
+      "answer": "emit",
+      "accept": ["$emit", "emits"],
+      "explanation": "子组件 emit 事件，父组件用 @事件名 监听。"
+    },
+    {
+      "id": "d5-q6",
+      "type": "fill",
+      "question": "模板里可以直接写 ref 变量名显示值，是因为模板自动做了 ____",
+      "answer": "解包",
+      "accept": ["unref", "自动解包", "unwrapping"],
+      "explanation": "模板编译时会对 ref 自动解包；脚本里必须用 .value。"
+    },
+    {
+      "id": "d5-q7",
+      "type": "code",
+      "question": "补全：创建响应式计数器",
+      "code": "import { ____ } from 'vue'\n\nconst count = ____(0)",
+      "answer": "ref",
+      "explanation": "import { ref } from 'vue'；const count = ref(0)。"
+    },
+    {
+      "id": "d5-q8",
+      "type": "code",
+      "question": "补全：按钮点击绑定发送事件",
+      "code": "<button @____=\"send\">发送</button>",
+      "answer": "click",
+      "explanation": "@click 等价于 v-on:click，绑定点击事件。"
+    }
+  ],
+  "records": {}
+}

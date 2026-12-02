@@ -190,7 +190,7 @@ const filtered = computed(() =>
     .filter((i) => !keyword.value || (i.front + i.back).toLowerCase().includes(keyword.value.toLowerCase())),
 )
 
-const TOPIC_ORDER = ['基础概念', 'Python基础', 'Python工具', '代码片段', '错题沉淀']
+const TOPIC_ORDER = ['基础概念', 'Python基础', 'Python工具', 'Vue', '代码片段', 'Prompt工程', '工程化', '错题沉淀']
 
 const grouped = computed(() => {
   const map = new Map<string, Item[]>()

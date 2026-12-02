@@ -1,0 +1,83 @@
+{
+  "questions": [
+    {
+      "id": "d4-q1",
+      "type": "choice",
+      "question": "把三天的调用代码封装成 llm_client 模块，最大的好处是？",
+      "options": [
+        "运行速度更快",
+        "复用、供应商可替换、便于测试",
+        "能节省 token",
+        "自动获得更高模型权限"
+      ],
+      "answer": 1,
+      "explanation": "封装让调用逻辑只写一次，换模型只改配置，测试可 mock——维护成本大幅下降。"
+    },
+    {
+      "id": "d4-q2",
+      "type": "choice",
+      "question": "`from llm_client import safe_call` 中的 llm_client 是？",
+      "options": ["一个类", "一个包", "一个模块（.py 文件）", "一个变量"],
+      "answer": 2,
+      "explanation": "import 语句里的是模块名；如果导入目录，则该目录需要 __init__.py 成为包。"
+    },
+    {
+      "id": "d4-q3",
+      "type": "choice",
+      "question": "`if __name__ == \"__main__\":` 的作用是？",
+      "options": [
+        "定义程序入口类",
+        "仅在直接运行该文件时执行这段代码，被 import 时不执行",
+        "让函数变成私有",
+        "声明异步入口"
+      ],
+      "answer": 1,
+      "explanation": "被 import 时 __name__ 是模块名，只有直接运行才是 __main__。"
+    },
+    {
+      "id": "d4-q4",
+      "type": "choice",
+      "question": "openai SDK 默认的 max_retries 行为？",
+      "options": [
+        "默认不重试",
+        "SDK 内部已自动重试，自己写重试逻辑前应先关掉它",
+        "默认无限重试",
+        "只在流式模式下重试"
+      ],
+      "answer": 1,
+      "explanation": "SDK 自带重试（默认 2 次），不关掉会和你写的退避逻辑叠加，难以观察与排错。"
+    },
+    {
+      "id": "d4-q5",
+      "type": "fill",
+      "question": "让一个目录成为 Python 包的文件是 `____.py`",
+      "answer": "__init__",
+      "accept": ["__init__.py", "init"],
+      "explanation": "__init__.py 标记目录为包，可空文件，也可写包级初始化代码。"
+    },
+    {
+      "id": "d4-q6",
+      "type": "fill",
+      "question": "生成器函数用关键字 ____ 逐个产出值",
+      "answer": "yield",
+      "explanation": "yield 产出值并暂停，下次调用从暂停处继续——流式封装的基础。"
+    },
+    {
+      "id": "d4-q7",
+      "type": "code",
+      "question": "补全：客户端从环境变量读取 key",
+      "code": "client = OpenAI(\n    api_key=os.environ[\"____\"],\n    base_url=\"https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1\",\n)",
+      "answer": "QWEN_API_KEY",
+      "explanation": "key 只走环境变量，代码与仓库里不出现明文。"
+    },
+    {
+      "id": "d4-q8",
+      "type": "code",
+      "question": "补全 ChatSession：把模型回答追加进历史",
+      "code": "reply = resp.choices[0].message.content\nself.messages.append({\"role\": \"____\", \"content\": reply})",
+      "answer": "assistant",
+      "explanation": "历史里模型的回答用 assistant 角色，下一轮请求才能\"看到\"它。"
+    }
+  ],
+  "records": {}
+}

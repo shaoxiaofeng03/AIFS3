@@ -78,7 +78,7 @@ const wrong = computed(() =>
   weekIndex.value.flatMap((r) => r.wrong.map((w) => ({ date: r.date, q: w.q }))),
 )
 
-const TOPIC_ORDER = ['基础概念', 'Python基础', 'Python工具', '代码片段', 'Prompt工程', '工程化', '错题沉淀']
+const TOPIC_ORDER = ['基础概念', 'Python基础', 'Python工具', 'Vue', '代码片段', 'Prompt工程', '工程化', '错题沉淀']
 
 const pointGroups = computed(() => {
   const map = new Map<string, MemItem[]>()
