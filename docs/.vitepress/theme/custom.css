@@ -464,6 +464,114 @@ textarea.mem-add-full {
   font-size: 13px;
 }
 
+/* ===== 周速记 ===== */
+.cs-wrap {
+  margin: 16px 0;
+}
+.cs-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+}
+.cs-stats {
+  margin-left: auto;
+}
+.cs-section {
+  margin: 22px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  font-size: 16px;
+}
+.cs-topic {
+  margin: 14px 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.cs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cs-row {
+  display: flex;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-c-bg-soft);
+}
+.cs-kind {
+  flex: none;
+  height: fit-content;
+  font-size: 11px;
+  color: var(--vp-c-text-3);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 999px;
+  padding: 0 8px;
+}
+.cs-body {
+  flex: 1;
+}
+.cs-front {
+  font-size: 14px;
+  color: var(--vp-c-text-1);
+}
+.cs-back {
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+  margin-top: 3px;
+  white-space: pre-wrap;
+}
+.cs-code {
+  margin: 8px 0;
+}
+.cs-code-title {
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+  margin-bottom: 4px;
+}
+.cs-code pre {
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  overflow-x: auto;
+}
+.cs-wrong {
+  border-left: 3px solid #dc2626;
+  background: var(--vp-c-bg-soft);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 6px 0;
+}
+.cs-wrong-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--vp-c-text-3);
+}
+.cs-wrong-head a {
+  color: var(--vp-c-brand-1);
+}
+.cs-wrong-q {
+  font-size: 14px;
+  margin: 4px 0;
+}
+.cs-wrong-a {
+  font-size: 13px;
+  color: #16a34a;
+}
+.cs-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 /* ===== 练习历史 / 错题本 ===== */
 .pp-section {
   margin: 26px 0 10px;

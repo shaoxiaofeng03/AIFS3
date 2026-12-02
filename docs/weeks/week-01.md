@@ -5,6 +5,8 @@
 
 <WeekDays start="2026-12-01" />
 
+> 本周速记（知识点 + 代码 demo + 易错点自动汇总）：[打开速记 →](/cheatsheet)
+
 ## 本周目标与验收
 
 - [ ] 确定模型 API 供应商，拿到 key，Python 环境就绪

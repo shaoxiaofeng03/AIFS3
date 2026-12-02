@@ -10,6 +10,7 @@ import DayMemory from './components/DayMemory.vue'
 import MemoryBoard from './components/MemoryBoard.vue'
 import PracticeBoard from './components/PracticeBoard.vue'
 import TodayBoard from './components/TodayBoard.vue'
+import WeekSheet from './components/WeekSheet.vue'
 import './custom.css'
 
 export default {
@@ -25,5 +26,6 @@ export default {
     app.component('MemoryBoard', MemoryBoard)
     app.component('PracticeBoard', PracticeBoard)
     app.component('TodayBoard', TodayBoard)
+    app.component('WeekSheet', WeekSheet)
   },
 } satisfies Theme

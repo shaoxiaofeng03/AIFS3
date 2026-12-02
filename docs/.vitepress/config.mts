@@ -53,6 +53,7 @@ export default defineConfig({
       { text: '学习任务', link: dayItems[0]?.link ?? '/days/2026-12-01' },
       { text: '记忆', link: '/memory' },
       { text: '练习', link: '/practice' },
+      { text: '速记', link: '/cheatsheet' },
       { text: '资源手册', link: '/handbook' },
     ],
     sidebar: {
