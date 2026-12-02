@@ -1,0 +1,155 @@
+{
+  "slug": "llm",
+  "title": "LLM 基础（面试向）",
+  "intro": "大模型应用面试的高频基础：token 与计费、采样参数、上下文、流式、工具调用、RAG 与成本工程。",
+  "sections": [
+    {
+      "title": "token、上下文与计费",
+      "points": [
+        {
+          "front": "token 与 tokenizer",
+          "back": "token 是模型处理的最小单位；文本先经 tokenizer 编码成 token id，输出再解码。中英文折算不同，中文常见约 1 字 ≈ 1~2 token，不能按字符数估。"
+        },
+        {
+          "front": "上下文窗口（context window）",
+          "back": "一次请求能容纳的最大 token 数（输入+输出）。超出要么报错要么截断；历史越长，可用输出空间越小。"
+        },
+        {
+          "front": "usage 字段",
+          "back": "prompt_tokens（system+历史+本轮）、completion_tokens（生成，含 reasoning_tokens）、total；prompt_tokens_details.cached_tokens 是命中缓存的部分（更便宜）。"
+        },
+        {
+          "front": "输入/输出分开计价",
+          "back": "输出单价通常是输入的几倍；推理模型的 reasoning token 也按输出计费——这是\"回答短但费用高\"的原因。"
+        }
+      ]
+    },
+    {
+      "title": "采样与输出控制",
+      "points": [
+        {
+          "front": "temperature / top_p / top_k",
+          "back": "temperature 缩放概率分布（0 近确定性，越高越发散）；top_p 核采样只从累计概率前 p 的词里选；top_k 只从前 k 个词选。通常只调其中一种。"
+        },
+        {
+          "front": "stop 与 finish_reason",
+          "back": "stop 指定停止序列；finish_reason 告诉你是正常结束（stop）、达到长度（length）、调用工具（tool_use）还是被拒绝（refusal）。"
+        },
+        {
+          "front": "max_tokens 不等于上下文上限",
+          "back": "max_tokens 限制本次输出长度；上下文上限是输入+输出总和。设置过小会截断，过大可能超窗口。"
+        },
+        {
+          "front": "结构化输出",
+          "back": "用 JSON schema / strict 模式约束输出；比\"请返回 JSON\"的自然语言要求可靠得多，但仍要服务端校验。"
+        }
+      ]
+    },
+    {
+      "title": "对话、上下文与流式",
+      "points": [
+        {
+          "front": "API 无状态",
+          "back": "服务端不保存会话；多轮\"记忆\"= 每轮把全部历史 messages 重发。assistant 消息是你自己 append 回去的。"
+        },
+        {
+          "front": "上下文管理的三种手段",
+          "back": "裁剪（丢最老的消息）、摘要（压缩历史为一段总结）、检索（只带相关片段）。长对话必须选一种，否则成本线性上涨。"
+        },
+        {
+          "front": "流式与 SSE",
+          "back": "stream=True 返回增量 chunk（choices[0].delta.content）；优化的是首字延迟而非总耗时。SSE 是浏览器端消费流式的标准协议。"
+        }
+      ]
+    },
+    {
+      "title": "工具调用（Function Calling）",
+      "points": [
+        {
+          "front": "function calling 的本质",
+          "back": "你把工具描述（名称、参数 JSON schema）发给模型；模型输出一个结构化 tool_call（不是真的执行）；你执行后把结果作为 tool 角色消息回传，模型再继续。"
+        },
+        {
+          "front": "并行工具调用",
+          "back": "一条 assistant 消息可以包含多个 tool_call；应并发执行，然后把所有 tool_result 放在同一条消息里返回，否则模型会学坏。"
+        },
+        {
+          "front": "工具错误怎么返回",
+          "back": "用 is_error=true 的 tool_result 回传错误信息，让模型自行决定重试还是换路，而不是直接抛异常中断对话。"
+        }
+      ]
+    },
+    {
+      "title": "Embedding、RAG 与幻觉",
+      "points": [
+        {
+          "front": "Embedding 与余弦相似度",
+          "back": "文本映射为向量，语义相近向量夹角小；余弦相似度 = 点积/(模长相乘)。检索就是找 top-k 最相似向量。"
+        },
+        {
+          "front": "RAG 解决什么",
+          "back": "模型不知道私有/最新知识，且参数记忆易幻觉。RAG 先检索相关资料再让模型基于资料回答（grounding），并要求引用出处。"
+        },
+        {
+          "front": "RAG 效果差的常见原因",
+          "back": "分块不合理、检索命中差（没用混合检索/重排）、资料与问题不匹配、回答没约束只能引用资料。"
+        }
+      ]
+    },
+    {
+      "title": "成本、缓存与限流",
+      "points": [
+        {
+          "front": "prompt caching",
+          "back": "相同前缀的输入可命中缓存，按更低价格计费。要求前缀稳定：工具定义、system prompt 放最前，易变内容放最后。"
+        },
+        {
+          "front": "Batch 批处理",
+          "back": "非实时任务可走批处理接口，价格约五折；适合离线评测、批量标注。"
+        },
+        {
+          "front": "429 限流",
+          "back": "按指数退避重试；并发数用信号量控制；区分 429（可重试）与 400（不可重试）。"
+        }
+      ]
+    }
+  ],
+  "demos": [
+    {
+      "title": "完整 messages 结构（含工具调用结果）",
+      "code": "messages = [\n    {\"role\": \"system\", \"content\": \"你是天气助手\"},\n    {\"role\": \"user\", \"content\": \"杭州今天热吗？\"},\n    {\"role\": \"assistant\", \"content\": None, \"tool_calls\": [\n        {\"id\": \"call_1\", \"type\": \"function\",\n         \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\": \\\"杭州\\\"}\"}}\n    ]},\n    {\"role\": \"tool\", \"tool_call_id\": \"call_1\", \"content\": \"31℃，晴\"},\n]",
+      "note": "工具执行由你完成；模型只负责决定调用什么、带什么参数。"
+    },
+    {
+      "title": "余弦相似度（numpy 手写）",
+      "code": "import numpy as np\n\ndef cosine(a, b):\n    a, b = np.array(a), np.array(b)\n    return float(a @ b / (np.linalg.norm(a) * np.linalg.norm(b)))\n\n# 语义越近，值越接近 1",
+      "note": "向量库内部就是批量计算这个，外加索引加速。"
+    },
+    {
+      "title": "流式 SSE 解析（客户端视角）",
+      "code": "for line in response.iter_lines():\n    if not line:\n        continue\n    if line.startswith(b\"data: \"):\n        payload = line[6:]\n        if payload == b\"[DONE]\":\n            break\n        chunk = json.loads(payload)\n        print(chunk[\"choices\"][0][\"delta\"].get(\"content\", \"\"), end=\"\", flush=True)",
+      "note": "SSE 是纯文本协议：data: 行 + 空行分隔；[DONE] 表示结束。"
+    },
+    {
+      "title": "成本估算",
+      "code": "in_price, out_price = 2.0, 10.0  # 元/百万 token（示例）\ncost = (usage.prompt_tokens * in_price + usage.completion_tokens * out_price) / 1e6\nprint(f\"本次花费约 {cost:.4f} 元\")",
+      "note": "做产品先算单价，再决定模型与上下文策略。"
+    }
+  ],
+  "pitfalls": [
+    "把 max_tokens 当成上下文窗口上限",
+    "以为流式能降低总耗时（它优化的是首字延迟）",
+    "多轮对话不做上下文管理，成本和延迟线性膨胀",
+    "让模型\"不要幻觉\"却不给资料（应 RAG + 引用约束）",
+    "把用户输入拼进 system prompt（提示注入风险）",
+    "温度调高做信息抽取/分类（应接近 0）"
+  ],
+  "interviews": [
+    "token 是怎么计算的？中英文有区别吗？",
+    "temperature 和 top_p 的区别？分别什么时候调？",
+    "function calling 中工具是谁执行的？流程是怎样的？",
+    "RAG 能解决什么问题？效果不好怎么排查？",
+    "为什么多轮对话越来越贵？有哪些上下文管理手段？",
+    "prompt caching 的命中条件是什么？怎么设计前缀？"
+  ]
+}

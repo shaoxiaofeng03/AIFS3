@@ -1,0 +1,14 @@
+[
+  {
+    "slug": "llm",
+    "title": "LLM 基础（面试向）"
+  },
+  {
+    "slug": "prompt",
+    "title": "Prompt 工程（可直接照着写）"
+  },
+  {
+    "slug": "python",
+    "title": "Python 基础（面向 AI 应用）"
+  }
+]

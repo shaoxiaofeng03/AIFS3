@@ -35,6 +35,25 @@ if (fs.existsSync(daysDir)) {
   )
 }
 
+// 生成专题索引（扫描 docs/public/data/topics/*.json）
+const topicsDir = path.join(docsRoot, 'public/data/topics')
+if (fs.existsSync(topicsDir)) {
+  const topicIdx = fs
+    .readdirSync(topicsDir)
+    .filter((f) => f.endsWith('.json') && f !== 'index.json')
+    .sort()
+    .map((f) => {
+      const slug = f.replace(/\.json$/, '')
+      try {
+        const j = JSON.parse(fs.readFileSync(path.join(topicsDir, f), 'utf-8'))
+        return { slug, title: j.title || slug }
+      } catch {
+        return { slug, title: slug }
+      }
+    })
+  fs.writeFileSync(path.join(topicsDir, 'index.json'), JSON.stringify(topicIdx, null, 2) + '\n')
+}
+
 export default defineConfig({
   title: 'AIFS3 · AI 应用开发上岸之旅',
   description: 'Java 后端 → AI 应用工程师：5 个月学习系统（2026.12 – 2027.5）',

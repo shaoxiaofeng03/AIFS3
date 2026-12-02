@@ -1,0 +1,141 @@
+{
+  "slug": "python",
+  "title": "Python 基础（面向 AI 应用）",
+  "intro": "为 Java 后端准备的 Python 速记：可变性、迭代、异常、异步、工程化，以及 LLM 调用中反复用到的写法。",
+  "sections": [
+    {
+      "title": "数据类型与可变性",
+      "points": [
+        {
+          "front": "list / tuple / dict / set 的本质区别",
+          "back": "list 可变有序；tuple 不可变（可作 dict 的 key）；dict 是哈希表，O(1) 查找；set 去重且无序。面试常问：dict 为什么快、key 为什么必须可哈希。"
+        },
+        {
+          "front": "可变默认参数的坑",
+          "back": "def f(x, acc=[])：默认列表在函数定义时创建，多次调用共享同一个 list。正确写法：def f(x, acc=None): acc = acc or []。"
+        },
+        {
+          "front": "浅拷贝与深拷贝",
+          "back": "copy.copy 只复制最外层；copy.deepcopy 递归复制。嵌套结构修改内层时，浅拷贝会互相影响。"
+        },
+        {
+          "front": "字符串不可变",
+          "back": "每次拼接都生成新对象；大量拼接用 \"\".join(list) 或 f-string。"
+        }
+      ]
+    },
+    {
+      "title": "函数与迭代",
+      "points": [
+        {
+          "front": "列表推导式 vs 生成器表达式",
+          "back": "[x*2 for x in nums] 立即生成列表；(x*2 for x in nums) 是生成器，惰性求值、省内存——处理大文件或流式数据时用生成器。"
+        },
+        {
+          "front": "迭代器协议",
+          "back": "实现 __iter__ 返回自身、__next__ 返回下一个值并在结束时抛 StopIteration。for 循环本质就是不断调用 __next__。"
+        },
+        {
+          "front": "闭包与 nonlocal",
+          "back": "内层函数引用外层变量即闭包；在闭包里修改外层变量需要 nonlocal 声明（不可变类型）。"
+        },
+        {
+          "front": "装饰器是什么",
+          "back": "接收函数并返回新函数的高阶函数；@decorator 等价于 f = decorator(f)。常用于重试、计时、日志——safe_call 就是典型场景。"
+        }
+      ]
+    },
+    {
+      "title": "异常与上下文管理",
+      "points": [
+        {
+          "front": "try/except/else/finally 的执行顺序",
+          "back": "try 正常 → 执行 else；出异常 → 执行对应 except；无论怎样 → 执行 finally（资源清理）。"
+        },
+        {
+          "front": "自定义异常",
+          "back": "class MyError(Exception): pass；业务错误继承 Exception 并携带上下文，上层按类型分流处理。"
+        },
+        {
+          "front": "with 与上下文管理器",
+          "back": "实现 __enter__/__exit__，或 @contextmanager 装饰生成器；保证资源释放（文件、连接、计时）。"
+        }
+      ]
+    },
+    {
+      "title": "类型提示与工程化",
+      "points": [
+        {
+          "front": "typing 常用类型",
+          "back": "Optional[X]、list[dict]、Callable、Literal、Protocol。类型提示运行时不做强制，但 IDE 补全和 mypy/pyright 静态检查都靠它。"
+        },
+        {
+          "front": "dataclass",
+          "back": "@dataclass 自动生成 __init__/__repr__/__eq__；定义工具参数、请求体等结构化数据很省事，配合 asdict() 直接转 dict。"
+        },
+        {
+          "front": "uv 与 venv 的关系",
+          "back": "uv 负责依赖解析、创建 .venv 并运行（uv init / uv add / uv run）；虚拟环境是项目级隔离，全局解释器不应装项目依赖。"
+        }
+      ]
+    },
+    {
+      "title": "异步与并发（AI 调用关键）",
+      "points": [
+        {
+          "front": "async/await 解决什么问题",
+          "back": "单线程内并发 IO：等待网络时让出控制权。LLM 调用是典型 IO 密集场景，async 可同时发起多个请求，也能边流式边处理。"
+        },
+        {
+          "front": "asyncio.gather 与 Semaphore",
+          "back": "gather 并发运行多个协程并等待全部完成；并发数必须用 Semaphore 限制，否则容易触发 429 限流。"
+        },
+        {
+          "front": "GIL 与适用场景",
+          "back": "CPython 有 GIL，纯 CPU 多线程不会更快；IO 密集（网络/磁盘）用多线程或协程有效。AI 应用绝大多数是 IO 密集。"
+        }
+      ]
+    }
+  ],
+  "demos": [
+    {
+      "title": "并发调用两个模型请求（asyncio）",
+      "code": "import asyncio\nfrom openai import AsyncOpenAI\n\nclient = AsyncOpenAI(api_key=KEY, base_url=BASE_URL)\n\nasync def ask(q: str) -> str:\n    r = await client.chat.completions.create(\n        model=MODEL, messages=[{\"role\": \"user\", \"content\": q}]\n    )\n    return r.choices[0].message.content\n\nasync def main():\n    a, b = await asyncio.gather(ask(\"什么是 token\"), ask(\"什么是 embedding\"))\n    print(a, b)\n\nasyncio.run(main())",
+      "note": "多个请求并发执行；生产环境加 Semaphore 限制并发数。"
+    },
+    {
+      "title": "生成器处理流式 chunk",
+      "code": "def stream_text(stream):\n    for chunk in stream:\n        piece = chunk.choices[0].delta.content\n        if piece:\n            yield piece\n\nfor s in stream_text(stream):\n    print(s, end=\"\", flush=True)",
+      "note": "生成器把流式细节封装掉，调用方只关心文本。"
+    },
+    {
+      "title": "dataclass 定义工具参数",
+      "code": "from dataclasses import dataclass, asdict\n\n@dataclass\nclass WeatherArgs:\n    city: str\n    unit: str = \"celsius\"\n\nargs = WeatherArgs(city=\"杭州\")\nprint(asdict(args))  # {'city': '杭州', 'unit': 'celsius'}",
+      "note": "工具参数结构化后，转 dict 再交给模型，清晰且易校验。"
+    },
+    {
+      "title": "上下文管理器计时",
+      "code": "import time\nfrom contextlib import contextmanager\n\n@contextmanager\ndef timer(label: str):\n    start = time.time()\n    yield\n    print(f\"[{label}] {time.time() - start:.2f}s\")\n\nwith timer(\"llm-call\"):\n    resp = client.chat.completions.create(...)",
+      "note": "测量首字延迟/总耗时最顺手的方式。"
+    },
+    {
+      "title": "字典安全取值与 JSON 输出",
+      "code": "import json\n\nusage = resp.usage or {}\nprint(usage.get(\"total_tokens\", 0))\nprint(json.dumps(data, ensure_ascii=False, indent=2))  # 中文不转义",
+      "note": "ensure_ascii=False 是中文 JSON 不出现 \\uXXXX 的关键。"
+    }
+  ],
+  "pitfalls": [
+    "可变默认参数（acc=[]）导致跨调用共享状态",
+    "浅拷贝嵌套结构后改内层，原对象被改",
+    "在异步代码里用 time.sleep 阻塞事件循环（应用 asyncio.sleep）",
+    "忘记 await 协程，拿到的是协程对象而不是结果",
+    "json.dumps 忘记 ensure_ascii=False，中文全是转义码"
+  ],
+  "interviews": [
+    "dict 查找为什么是 O(1)？key 为什么必须可哈希？",
+    "列表推导式和生成器的区别？什么场景必须用生成器？",
+    "GIL 是什么？为什么 asyncio 适合 LLM 调用？",
+    "asyncio.gather 并发 100 个请求有什么风险？怎么控制？",
+    "装饰器怎么写？用装饰器实现一个重试，需要注意什么？"
+  ]
+}

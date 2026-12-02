@@ -464,6 +464,32 @@ textarea.mem-add-full {
   font-size: 13px;
 }
 
+/* ===== 专题速记 ===== */
+.ts-wrap {
+  margin: 12px 0;
+}
+.ts-intro {
+  font-size: 14px;
+  color: var(--vp-c-text-2);
+  margin: 8px 0 4px;
+}
+.ts-note {
+  font-size: 12px;
+  color: var(--vp-c-text-3);
+  margin-top: 4px;
+}
+.ts-list {
+  font-size: 14px;
+  color: var(--vp-c-text-1);
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.sheet-board {
+  margin-top: 8px;
+}
+
 /* ===== 周速记 ===== */
 .cs-wrap {
   margin: 16px 0;
