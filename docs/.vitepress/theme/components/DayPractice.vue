@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { url, fetchJSON } from '../utils'
 
 const props = defineProps<{ date: string }>()
 
@@ -35,17 +36,13 @@ const addForm = ref({
 })
 
 async function load() {
-  try {
-    const r = await fetch(`/api/practice?date=${props.date}`)
-    const j = await r.json()
-    questions.value = j.questions || []
-    records.value = j.records || {}
-    for (const q of questions.value) {
-      const rec = records.value[q.id]
-      if (rec) answers.value[q.id] = rec.value
-    }
-  } catch {
-    questions.value = []
+  let j: any = await fetchJSON<any>(`/api/practice?date=${props.date}`)
+  if (!j) j = await fetchJSON<any>(`/data/practice/${props.date}.json?t=${Date.now()}`)
+  questions.value = j?.questions || []
+  records.value = j?.records || {}
+  for (const q of questions.value) {
+    const rec = records.value[q.id]
+    if (rec) answers.value[q.id] = rec.value
   }
   loaded.value = true
 }
@@ -81,7 +78,7 @@ function submit() {
   records.value = { ...records.value, ...recs }
   redo.value = {}
   saveMsg.value = '已保存到本地'
-  fetch(`/api/practice?date=${props.date}`, {
+  fetch(url(`/api/practice?date=${props.date}`), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ records: recs }),
@@ -117,7 +114,7 @@ async function addToMemory(q: Q) {
   const correctText =
     q.type === 'choice' ? String(q.options?.[Number(q.answer)] ?? '') : String(q.answer)
   try {
-    const r = await fetch('/api/memory', {
+    const r = await fetch(url('/api/memory'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -171,7 +168,7 @@ async function createQuestion() {
   if (f.accept.trim()) q.accept = f.accept.split(/[,，]/).map((s) => s.trim()).filter(Boolean)
   if (f.explanation.trim()) q.explanation = f.explanation.trim()
   try {
-    const r = await fetch(`/api/practice?date=${props.date}`, {
+    const r = await fetch(url(`/api/practice?date=${props.date}`), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ question: q }),

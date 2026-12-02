@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { fetchJSON } from '../utils'
 
 const props = defineProps<{ date: string }>()
 
@@ -10,14 +11,13 @@ const items = ref<Item[]>([])
 const progress = ref<Progress>({})
 
 onMounted(async () => {
-  try {
-    const r = await fetch('/api/memory')
-    const j = await r.json()
-    items.value = (j.items || []).filter((i: Item) => i.day === props.date)
-    progress.value = j.progress || {}
-  } catch {
-    items.value = []
+  let j = await fetchJSON<any>('/api/memory')
+  if (!j) {
+    const all = await fetchJSON<Item[]>(`/data/memory/items.json?t=${Date.now()}`)
+    j = { items: all || [], progress: {} }
   }
+  items.value = (j.items || []).filter((i: Item) => i.day === props.date)
+  progress.value = j.progress || {}
 })
 
 const count = computed(() => items.value.length)

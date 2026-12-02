@@ -55,6 +55,7 @@ if (fs.existsSync(topicsDir)) {
 }
 
 export default defineConfig({
+  base: process.env.GITHUB_ACTIONS ? '/AIFS3/' : '/',
   title: 'AIFS3 · AI 应用开发上岸之旅',
   description: 'Java 后端 → AI 应用工程师：5 个月学习系统（2026.12 – 2027.5）',
   lang: 'zh-CN',

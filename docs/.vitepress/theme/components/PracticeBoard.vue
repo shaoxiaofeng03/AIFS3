@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { url, fetchJSON } from '../utils'
 
 type Wrong = { q: any; record: any }
 type IndexRow = { date: string; total: number; answered: number; correct: number; wrong: Wrong[] }
@@ -24,12 +25,32 @@ function fmt(d: Date): string {
 }
 
 async function loadIndex() {
-  try {
-    const r = await fetch(`/api/practice/index?t=${Date.now()}`)
-    index.value = await r.json()
-  } catch {
-    index.value = []
+  const fromApi = await fetchJSON<IndexRow[]>(`/api/practice/index?t=${Date.now()}`)
+  if (fromApi) {
+    index.value = fromApi
+    return
   }
+  // 静态回退（GitHub Pages 等无 API 环境）：从 days.json + 各日练习文件推导
+  const daysList = (await fetchJSON<string[]>(`/data/days.json?t=${Date.now()}`)) || []
+  const rows = await Promise.all(
+    daysList.map(async (d) => {
+      const j = await fetchJSON<any>(`/data/practice/${d}.json?t=${Date.now()}`)
+      if (!j) return null
+      const qs = j.questions || []
+      const recs = j.records || {}
+      const wrong = qs
+        .filter((q: any) => recs[q.id] && recs[q.id].correct === false)
+        .map((q: any) => ({ q, record: recs[q.id] }))
+      return {
+        date: d,
+        total: qs.length,
+        answered: Object.keys(recs).length,
+        correct: Object.values(recs).filter((r: any) => r && r.correct).length,
+        wrong,
+      } as IndexRow
+    }),
+  )
+  index.value = rows.filter(Boolean) as IndexRow[]
 }
 
 onMounted(() => {

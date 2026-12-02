@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { fetchJSON } from '../utils'
 
 type Item = {
   id: string
@@ -35,14 +36,14 @@ const addForm = ref({ kind: 'concept', phase: '12月 · LLM基础', topic: '', f
 const addMsg = ref('')
 
 async function load() {
-  try {
-    const r = await fetch('/api/memory')
-    const j = await r.json()
-    items.value = j.items || []
-    progress.value = j.progress || {}
-  } catch {
-    items.value = []
+  let j = await fetchJSON<any>('/api/memory')
+  if (!j) {
+    const itemsData = await fetchJSON<Item[]>(`/data/memory/items.json?t=${Date.now()}`)
+    const progData = await fetchJSON<Progress>(`/data/memory/progress.json?t=${Date.now()}`)
+    j = { items: itemsData || [], progress: progData || {} }
   }
+  items.value = j.items || []
+  progress.value = j.progress || {}
   buildQueue()
 }
 
@@ -99,7 +100,7 @@ async function submitAnswer(item: Item) {
   let status: 'new' | 'fuzzy' | 'known' = 'new'
   if (next.correct) status = next.misses === 0 ? 'known' : 'fuzzy'
   try {
-    const r = await fetch('/api/memory', {
+    const r = await fetch(import.meta.env.BASE_URL.replace(/\/$/, '') + '/api/memory', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id: item.id, status }),
@@ -144,7 +145,7 @@ async function createItem() {
     return
   }
   try {
-    const r = await fetch('/api/memory', {
+    const r = await fetch(import.meta.env.BASE_URL.replace(/\/$/, '') + '/api/memory', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

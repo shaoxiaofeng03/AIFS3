@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { url } from '../utils'
 
 const props = defineProps<{ date: string }>()
 
@@ -21,7 +22,7 @@ const TYPES = [
 async function load() {
   // 优先走本地 API（dev 模式，永远返回真 JSON）
   try {
-    const r = await fetch(`/api/notes?date=${props.date}`)
+    const r = await fetch(url(`/api/notes?date=${props.date}`))
     if (r.ok) {
       const ct = r.headers.get('content-type') || ''
       if (ct.includes('json')) {
@@ -34,7 +35,7 @@ async function load() {
   }
   // 回退：静态构建产物（必须校验 content-type，避免 SPA 回退的 HTML 冒充成功）
   try {
-    const r = await fetch(`/data/notes/${props.date}.json?t=${Date.now()}`)
+    const r = await fetch(url(`/data/notes/${props.date}.json?t=${Date.now()}`))
     const ct = r.headers.get('content-type') || ''
     notes.value = r.ok && ct.includes('json') ? await r.json() : []
   } catch {
@@ -58,7 +59,7 @@ async function add() {
   loading.value = true
   msg.value = ''
   try {
-    const r = await fetch(`/api/notes?date=${props.date}`, {
+    const r = await fetch(url(`/api/notes?date=${props.date}`), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ type: type.value, text: text.value.trim() }),
@@ -80,7 +81,7 @@ async function remove(n: Note) {
   if (!confirm('删除这条笔记？')) return
   msg.value = ''
   try {
-    const r = await fetch(`/api/notes?date=${props.date}&id=${n.id}`, { method: 'DELETE' })
+    const r = await fetch(url(`/api/notes?date=${props.date}&id=${n.id}`), { method: 'DELETE' })
     if (!r.ok) throw new Error()
     notes.value = notes.value.filter((x) => x.id !== n.id) // 立即移除
     await load()

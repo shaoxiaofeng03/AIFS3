@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { fetchJSON } from '../utils'
 
 type Point = { front: string; back: string }
 type Section = { title: string; points: Point[] }
@@ -20,22 +21,14 @@ const topic = ref<Topic | null>(null)
 const slug = ref('')
 
 async function loadIndex() {
-  try {
-    index.value = await (await fetch(`/data/topics/index.json?t=${Date.now()}`)).json()
-    if (!slug.value && index.value.length) slug.value = index.value[0].slug
-  } catch {
-    index.value = []
-  }
+  index.value = (await fetchJSON<TopicIndex[]>(`/data/topics/index.json?t=${Date.now()}`)) || []
+  if (!slug.value && index.value.length) slug.value = index.value[0].slug
   await loadTopic()
 }
 
 async function loadTopic() {
   if (!slug.value) return
-  try {
-    topic.value = await (await fetch(`/data/topics/${slug.value}.json?t=${Date.now()}`)).json()
-  } catch {
-    topic.value = null
-  }
+  topic.value = await fetchJSON<Topic>(`/data/topics/${slug.value}.json?t=${Date.now()}`)
 }
 
 onMounted(loadIndex)

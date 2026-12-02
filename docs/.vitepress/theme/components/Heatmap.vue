@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { url } from '../utils'
 
 type Rec = { minutes?: number; done?: boolean; note?: string }
 
@@ -19,7 +20,7 @@ function parse(s: string): Date {
 
 async function load() {
   try {
-    const res = await fetch(`/data/checkin.json?t=${Date.now()}`)
+    const res = await fetch(url(`/data/checkin.json?t=${Date.now()}`))
     data.value = await res.json()
   } catch {
     data.value = {}

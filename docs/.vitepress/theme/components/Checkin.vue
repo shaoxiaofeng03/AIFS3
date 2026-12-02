@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import { url } from '../utils'
 
 const props = defineProps<{ date?: string }>()
 
@@ -20,7 +21,7 @@ const busy = ref(false)
 
 onMounted(async () => {
   try {
-    const r = await fetch('/api/checkin')
+    const r = await fetch(url('/api/checkin'))
     if (r.ok) {
       const all = await r.json()
       const rec = all[date]
@@ -40,7 +41,7 @@ async function submit() {
   busy.value = true
   msg.value = ''
   try {
-    const r = await fetch('/api/checkin', {
+    const r = await fetch(url('/api/checkin'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { fetchJSON } from '../utils'
 
 type MemItem = { id: string; topic?: string; kind: string; front: string; back: string; day?: string }
 type IndexRow = { date: string; total: number; answered: number; correct: number; wrong: { q: any }[] }
@@ -28,23 +29,39 @@ function endOf(k: string): string {
 }
 
 async function load() {
-  try {
-    const j = await (await fetch(`/data/days.json?t=${Date.now()}`)).json()
-    days.value = Array.isArray(j) ? j : []
-  } catch {
-    days.value = []
+  days.value = (await fetchJSON<string[]>(`/data/days.json?t=${Date.now()}`)) || []
+
+  let mj = await fetchJSON<any>('/api/memory')
+  if (!mj) {
+    const itemsData = await fetchJSON<MemItem[]>(`/data/memory/items.json?t=${Date.now()}`)
+    mj = { items: itemsData || [] }
   }
-  try {
-    const j = await (await fetch('/api/memory')).json()
-    items.value = j.items || []
-  } catch {
-    items.value = []
+  items.value = mj.items || []
+
+  let pi = await fetchJSON<IndexRow[]>(`/api/practice/index?t=${Date.now()}`)
+  if (!pi) {
+    const rows = await Promise.all(
+      days.value.map(async (d) => {
+        const j = await fetchJSON<any>(`/data/practice/${d}.json?t=${Date.now()}`)
+        if (!j) return null
+        const qs = j.questions || []
+        const recs = j.records || {}
+        const wrong = qs
+          .filter((q: any) => recs[q.id] && recs[q.id].correct === false)
+          .map((q: any) => ({ q, record: recs[q.id] }))
+        return {
+          date: d,
+          total: qs.length,
+          answered: Object.keys(recs).length,
+          correct: Object.values(recs).filter((r: any) => r && r.correct).length,
+          wrong,
+        } as IndexRow
+      }),
+    )
+    pi = rows.filter(Boolean) as IndexRow[]
   }
-  try {
-    index.value = await (await fetch(`/api/practice/index?t=${Date.now()}`)).json()
-  } catch {
-    index.value = []
-  }
+  index.value = pi
+
   const keys = weekKeys.value
   const todayMon = mondayOf(fmt(new Date()))
   if (!weekKey.value) {

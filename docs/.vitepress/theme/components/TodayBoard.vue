@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { fetchJSON } from '../utils'
 
 function today(): string {
   const d = new Date()
@@ -20,46 +21,37 @@ const hasDay = computed(() => days.value.includes(date.value))
 async function loadAll() {
   const d = date.value
   if (!d) return
-  try {
-    const j = await (await fetch(`/data/days.json?t=${Date.now()}`)).json()
-    days.value = Array.isArray(j) ? j : []
-  } catch {
-    days.value = []
+  days.value =
+    (await fetchJSON<string[]>(`/data/days.json?t=${Date.now()}`)) || []
+
+  let pj: any = await fetchJSON<any>(`/api/practice?date=${d}`)
+  if (!pj) pj = await fetchJSON<any>(`/data/practice/${d}.json?t=${Date.now()}`)
+  const recs = pj?.records || {}
+  practice.value = {
+    total: (pj?.questions || []).length,
+    answered: Object.keys(recs).length,
+    correct: Object.values(recs).filter((x: any) => x && x.correct).length,
   }
-  try {
-    const r = await fetch(`/api/practice?date=${d}`)
-    const j = await r.json()
-    const recs = j.records || {}
-    practice.value = {
-      total: (j.questions || []).length,
-      answered: Object.keys(recs).length,
-      correct: Object.values(recs).filter((x: any) => x && x.correct).length,
-    }
-  } catch {
-    practice.value = { total: 0, answered: 0, correct: 0 }
+
+  let mj = await fetchJSON<any>('/api/memory')
+  if (!mj) {
+    const itemsData = await fetchJSON<any[]>(`/data/memory/items.json?t=${Date.now()}`)
+    const progData = await fetchJSON<Record<string, any>>(`/data/memory/progress.json?t=${Date.now()}`)
+    mj = { items: itemsData || [], progress: progData || {} }
   }
-  try {
-    const r = await fetch('/api/memory')
-    const j = await r.json()
-    const items = j.items || []
-    const prog = j.progress || {}
-    const due = items.filter((i: any) => {
-      const p = prog[i.id]
-      if (!p || p.status !== 'known') return true
-      return (Date.now() - new Date(p.lastReviewed).getTime()) / 86400000 >= 7
-    }).length
-    mem.value = { due, today: items.filter((i: any) => i.day === d).length }
-  } catch {
-    mem.value = { due: 0, today: 0 }
-  }
-  try {
-    const r = await fetch('/api/checkin')
-    const j = await r.json()
-    const rec = j[d]
-    checked.value = rec ? !!rec.done : false
-  } catch {
-    checked.value = null
-  }
+  const items = mj.items || []
+  const prog = mj.progress || {}
+  const due = items.filter((i: any) => {
+    const p = prog[i.id]
+    if (!p || p.status !== 'known') return true
+    return (Date.now() - new Date(p.lastReviewed).getTime()) / 86400000 >= 7
+  }).length
+  mem.value = { due, today: items.filter((i: any) => i.day === d).length }
+
+  let cj = await fetchJSON<any>('/api/checkin')
+  if (!cj) cj = await fetchJSON<any>(`/data/checkin.json?t=${Date.now()}`)
+  const rec = cj?.[d]
+  checked.value = cj ? !!rec?.done : null
 }
 
 onMounted(() => {
