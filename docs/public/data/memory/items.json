@@ -252,5 +252,31 @@
     ],
     "day": "2026-12-02",
     "id": "m-020"
+  },
+  {
+    "id": "m-021",
+    "phase": "12月 · LLM基础",
+    "topic": "错题沉淀",
+    "kind": "concept",
+    "front": "[12-01] 补全客户端初始化（指向兼容端点）：",
+    "back": "正确答案：base_url\nbase_url 指定兼容端点地址，SDK 会在其后拼接 /chat/completions。",
+    "keywords": [
+      "base_url"
+    ],
+    "day": "2026-12-01",
+    "createdAt": "2026-12-02T05:54:12.556Z"
+  },
+  {
+    "id": "m-022",
+    "phase": "12月 · LLM基础",
+    "topic": "错题沉淀",
+    "kind": "concept",
+    "front": "[12-01] 打印本次生成的 token 数量：resp.usage.____",
+    "back": "正确答案：completion_tokens\ncompletion_tokens 是生成部分，prompt_tokens 是输入部分。",
+    "keywords": [
+      "completion_tokens"
+    ],
+    "day": "2026-12-01",
+    "createdAt": "2026-12-02T05:54:14.748Z"
   }
 ]

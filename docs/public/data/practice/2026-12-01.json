@@ -17,7 +17,12 @@
       "id": "d1-q2",
       "type": "choice",
       "question": "usage.prompt_tokens 包含哪些内容？",
-      "options": ["只有本轮问题", "system + 全部历史 + 本轮问题", "只有模型的输出", "系统预留的固定额度"],
+      "options": [
+        "只有本轮问题",
+        "system + 全部历史 + 本轮问题",
+        "只有模型的输出",
+        "系统预留的固定额度"
+      ],
       "answer": 1,
       "explanation": "prompt_tokens 是本次请求的完整输入：system、历史对话、本轮问题都算。"
     },
@@ -38,7 +43,12 @@
       "id": "d1-q4",
       "type": "choice",
       "question": "system message 放在 messages 数组的什么位置最规范？",
-      "options": ["最后一条", "第一条", "中间", "任意位置都完全等价"],
+      "options": [
+        "最后一条",
+        "第一条",
+        "中间",
+        "任意位置都完全等价"
+      ],
       "answer": 1,
       "explanation": "system 应放首位，语义上系统设定先于对话；部分供应商也会按顺序校验。"
     },
@@ -47,7 +57,10 @@
       "type": "fill",
       "question": "OpenAI 兼容端点初始化时，指定服务地址的参数名是 ____",
       "answer": "base_url",
-      "accept": ["base_url=", "baseurl"],
+      "accept": [
+        "base_url=",
+        "baseurl"
+      ],
       "explanation": "OpenAI SDK 通过 base_url 指向兼容服务地址。"
     },
     {
@@ -74,5 +87,46 @@
       "explanation": "system 用于设定助手的长期行为，放在 messages 第一位。"
     }
   ],
-  "records": {}
+  "records": {
+    "d1-q1": {
+      "value": 1,
+      "correct": true,
+      "submittedAt": "2026-12-02T05:53:51.032Z"
+    },
+    "d1-q2": {
+      "value": 1,
+      "correct": true,
+      "submittedAt": "2026-12-02T05:53:51.032Z"
+    },
+    "d1-q3": {
+      "value": 1,
+      "correct": true,
+      "submittedAt": "2026-12-02T05:53:51.032Z"
+    },
+    "d1-q4": {
+      "value": 1,
+      "correct": true,
+      "submittedAt": "2026-12-02T05:53:51.032Z"
+    },
+    "d1-q5": {
+      "value": "base_url",
+      "correct": true,
+      "submittedAt": "2026-12-02T05:53:51.032Z"
+    },
+    "d1-q6": {
+      "value": "",
+      "correct": false,
+      "submittedAt": "2026-12-02T05:53:51.032Z"
+    },
+    "d1-q7": {
+      "value": "bas_url",
+      "correct": false,
+      "submittedAt": "2026-12-02T05:53:51.032Z"
+    },
+    "d1-q8": {
+      "value": "system",
+      "correct": true,
+      "submittedAt": "2026-12-02T05:53:51.032Z"
+    }
+  }
 }
