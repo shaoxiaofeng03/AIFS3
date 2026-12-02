@@ -112,6 +112,44 @@
   cursor: default;
 }
 
+/* 本页跳转下拉 */
+.day-jump {
+  position: relative;
+}
+.day-jump summary {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+.day-jump summary::-webkit-details-marker {
+  display: none;
+}
+.day-jump-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 30;
+  min-width: 120px;
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  box-shadow: var(--vp-shadow-2);
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+}
+.day-jump-menu a {
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--vp-c-text-1);
+  text-decoration: none;
+}
+.day-jump-menu a:hover {
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-brand-1);
+}
+
 /* ===== 随手记 ===== */
 .notes-card {
   margin: 16px 0;

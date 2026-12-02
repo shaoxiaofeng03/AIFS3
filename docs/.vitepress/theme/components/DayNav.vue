@@ -37,5 +37,15 @@ const recent = computed(() => [...days.value].sort().slice(-7))
       :href="`/days/${d}`"
       >{{ d.slice(5) }} {{ wd(d) }}</a
     >
+    <details class="day-jump">
+      <summary class="day-chip">本页跳转 ▾</summary>
+      <div class="day-jump-menu">
+        <a href="#notes">笔记区</a>
+        <a href="#quick-notes">随手记</a>
+        <a href="#practice">今日练习</a>
+        <a href="#memory">今日记忆</a>
+        <a href="#checkin">今日打卡</a>
+      </div>
+    </details>
   </div>
 </template>

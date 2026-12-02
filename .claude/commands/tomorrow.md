@@ -19,12 +19,13 @@ description: 提前生成明日任务卡（docs/days/明天日期.md）
    - **资源**：引用 `docs/handbook.md` 真实链接；国内优先；绝不编造视频链接
    - **补欠账**：把今天未完成的事项（查 PROGRESS、checkin、今日卡未勾选项）列进来，并压缩明天的新内容
    - **明日预告**
-   - **笔记区**（留空待填）
-   - **随手记**：`<DayNotes date="<明天日期>" />`
-   - **今日练习**：`<DayPractice date="<明天日期>" />`
-   - **今日记忆**：`<DayMemory date="<明天日期>" />`
+   - **笔记区**（留空待填）`{#notes}`
+   - **随手记**：`<DayNotes date="<明天日期>" />` `{#quick-notes}`
+   - **今日练习**：`<DayPractice date="<明天日期>" />` `{#practice}`
+   - **今日记忆**：`<DayMemory date="<明天日期>" />` `{#memory}`
    - **代码产物**列表
-   - 末尾 `<Checkin date="<明天日期>" />`
+   - 末尾 `<Checkin date="<明天日期>" />` `{#checkin}`
+   - 各区块标题需带 `{#锚点}`，供顶部「本页跳转」下拉使用
 5. 生成明天练习：写 `docs/public/data/practice/<明天日期>.json`，8 题（4 单选 + 2 填空 + 2 代码填空），紧扣明天概念，带 explanation；若已存在只补题、不覆盖 records。
 6. 追加明天记忆条目：向 `docs/public/data/memory/items.json` 追加 3–6 条（concept/command/code），带 phase/topic/kind/day 和 **keywords** 字段（keywords 为自动判分关键词，1–3 个），按 front 去重，id 用 m- 前缀自增。
 7. 在 `PROGRESS.md` 追加明天的条目（任务卡摘要 + 待填写）；若条目已存在，只更新未填部分，不重复追加。
