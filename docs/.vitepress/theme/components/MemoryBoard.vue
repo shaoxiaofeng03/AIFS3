@@ -213,6 +213,7 @@ function resetDay() {
       <div class="mem-add-row">
         <button class="ci-btn sm" @click="createItem">保存条目</button>
         <span class="ci-msg">{{ addMsg }}</span>
+        <span class="notes-empty" style="margin: 0 0 0 auto">批量生成：在对话里说 <code>/gen 记忆 主题</code></span>
       </div>
     </div>
 
@@ -252,6 +253,9 @@ function resetDay() {
             提交答案
           </button>
           <button v-else class="ci-btn ghost sm" @click="retryItem(i)">再试一次</button>
+          <button class="ci-btn ghost sm" @click="revealed[i.id] = !revealed[i.id]">
+            {{ revealed[i.id] ? '收起答案' : '看答案' }}
+          </button>
         </div>
 
         <div v-if="attempts[i.id]?.done" class="mem-result" :class="attempts[i.id]?.correct ? 'ok' : 'bad'">

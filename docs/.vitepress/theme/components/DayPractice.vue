@@ -189,6 +189,7 @@ const correctCount = computed(
         <div class="form-row">
           <button class="ci-btn sm" @click="createQuestion">保存题目</button>
           <span class="ci-msg">{{ addMsg }}</span>
+          <span class="notes-empty" style="margin: 0 0 0 auto">批量生成：在对话里说 <code>/gen 练习 主题</code></span>
         </div>
       </div>
     </div>
