@@ -21,6 +21,18 @@ const results = ref<Record<string, { correct: boolean } | null>>({})
 const submitted = ref(false)
 const loaded = ref(false)
 
+const showAdd = ref(false)
+const addMsg = ref('')
+const addForm = ref({
+  type: 'choice',
+  question: '',
+  options: '',
+  answer: '',
+  accept: '',
+  code: '',
+  explanation: '',
+})
+
 async function load() {
   try {
     const r = await fetch(`/api/practice?date=${props.date}`)
@@ -77,6 +89,51 @@ function retry() {
   results.value = {}
 }
 
+async function createQuestion() {
+  addMsg.value = ''
+  const f = addForm.value
+  if (!f.question.trim() || !f.answer.trim()) {
+    addMsg.value = '题目和答案必填'
+    return
+  }
+  let answer: any = f.answer.trim()
+  let options: string[] | undefined
+  if (f.type === 'choice') {
+    options = f.options
+      .split('\n')
+      .map((s) => s.trim())
+      .filter(Boolean)
+    if (options.length < 2) {
+      addMsg.value = '选择题至少 2 个选项（每行一个）'
+      return
+    }
+    const idx = Number(f.answer) - 1
+    if (!(idx >= 0 && idx < options.length)) {
+      addMsg.value = '选择题答案请填选项序号（从 1 开始）'
+      return
+    }
+    answer = idx
+  }
+  const q: any = { type: f.type, question: f.question.trim(), answer }
+  if (options) q.options = options
+  if (f.type === 'code') q.code = f.code
+  if (f.accept.trim()) q.accept = f.accept.split(/[,，]/).map((s) => s.trim()).filter(Boolean)
+  if (f.explanation.trim()) q.explanation = f.explanation.trim()
+  try {
+    const r = await fetch(`/api/practice?date=${props.date}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: q }),
+    })
+    if (!r.ok) throw new Error()
+    addMsg.value = '✓ 已添加'
+    addForm.value = { type: 'choice', question: '', options: '', answer: '', accept: '', code: '', explanation: '' }
+    await load()
+  } catch {
+    addMsg.value = '添加失败：需在 npm run dev 模式下使用'
+  }
+}
+
 const total = computed(() => questions.value.length)
 const answered = computed(
   () => questions.value.filter((q) => answers.value[q.id] !== undefined && answers.value[q.id] !== '').length,
@@ -88,6 +145,53 @@ const correctCount = computed(
 
 <template>
   <div class="practice-wrap">
+    <div v-if="loaded" class="practice-add">
+      <button class="ci-btn ghost sm" @click="showAdd = !showAdd">
+        {{ showAdd ? '收起' : '+ 添加练习题' }}
+      </button>
+      <div v-if="showAdd" class="practice-add-form">
+        <div class="form-row">
+          <select v-model="addForm.type" class="form-input small">
+            <option value="choice">单选</option>
+            <option value="fill">填空</option>
+            <option value="code">代码填空</option>
+          </select>
+          <input v-model="addForm.question" class="form-input" placeholder="题干（必填）" />
+        </div>
+        <textarea
+          v-if="addForm.type === 'choice'"
+          v-model="addForm.options"
+          class="form-input"
+          rows="4"
+          placeholder="选项，每行一个（至少 2 个）"
+        ></textarea>
+        <textarea
+          v-if="addForm.type === 'code'"
+          v-model="addForm.code"
+          class="form-input"
+          rows="4"
+          placeholder="代码片段，用 ____ 表示空格"
+        ></textarea>
+        <div class="form-row">
+          <input
+            v-model="addForm.answer"
+            class="form-input"
+            :placeholder="addForm.type === 'choice' ? '答案：选项序号（从 1 开始）' : '答案'"
+          />
+          <input
+            v-if="addForm.type !== 'choice'"
+            v-model="addForm.accept"
+            class="form-input"
+            placeholder="其他可接受写法，逗号分隔（可选）"
+          />
+        </div>
+        <input v-model="addForm.explanation" class="form-input" placeholder="解析（可选）" />
+        <div class="form-row">
+          <button class="ci-btn sm" @click="createQuestion">保存题目</button>
+          <span class="ci-msg">{{ addMsg }}</span>
+        </div>
+      </div>
+    </div>
     <div v-if="!loaded" class="notes-empty">加载中…</div>
     <div v-else-if="!total" class="notes-empty">今天还没有练习题（用 /today 生成日卡时会一并生成）。</div>
     <template v-else>

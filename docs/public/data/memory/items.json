@@ -6,6 +6,11 @@
     "kind": "concept",
     "front": "大模型 API 为什么说\"无状态\"？多轮对话的\"记忆\"从哪来？",
     "back": "每次请求只认本次传入的 messages；\"记忆\"= 把历史问答每轮都重新发一遍。",
+    "keywords": [
+      "无状态",
+      "重发",
+      "历史"
+    ],
     "day": "2026-12-01"
   },
   {
@@ -15,6 +20,11 @@
     "kind": "concept",
     "front": "什么是 token？和字符是一一对应的吗？",
     "back": "token 是模型的处理单位。文字先编码成 token 再输入，输出 token 再解码；中文/英文折算不同，不是一对一。",
+    "keywords": [
+      "token",
+      "编码",
+      "单位"
+    ],
     "day": "2026-12-01"
   },
   {
@@ -24,6 +34,10 @@
     "kind": "concept",
     "front": "usage 里 prompt_tokens / completion_tokens / total_tokens 分别是什么？",
     "back": "输入 token（system+历史+本轮问题）、生成 token（含 reasoning_tokens）、两者之和。输入输出分开计价。",
+    "keywords": [
+      "输入",
+      "输出"
+    ],
     "day": "2026-12-01"
   },
   {
@@ -33,6 +47,10 @@
     "kind": "concept",
     "front": "流式输出优化的是什么？",
     "back": "首字延迟（time to first token），不是总耗时。",
+    "keywords": [
+      "首字",
+      "延迟"
+    ],
     "day": "2026-12-02"
   },
   {
@@ -42,6 +60,10 @@
     "kind": "concept",
     "front": "多轮对话每轮请求的 messages 包含哪些角色？顺序是什么？",
     "back": "system → 历史 user → 历史 assistant → … → 本轮 user。assistant 消息是你自己 append 的上一轮返回。",
+    "keywords": [
+      "assistant",
+      "历史"
+    ],
     "day": "2026-12-02"
   },
   {
@@ -51,6 +73,9 @@
     "kind": "concept",
     "front": "prompt_tokens_details.cached_tokens 是什么？",
     "back": "命中缓存的输入 token 数，按更便宜的缓存价计费；只有相同前缀才会命中。",
+    "keywords": [
+      "缓存"
+    ],
     "day": "2026-12-02"
   },
   {
@@ -60,6 +85,10 @@
     "kind": "concept",
     "front": "为什么回答\"ok\"两个字，completion_tokens 可能是几十？",
     "back": "推理模型的 reasoning_tokens（思考过程）也计入生成，并且照样计费。",
+    "keywords": [
+      "reasoning",
+      "思考"
+    ],
     "day": "2026-12-02"
   },
   {
@@ -69,6 +98,10 @@
     "kind": "command",
     "front": "新建 Python 项目并安装依赖",
     "back": "uv init 项目名 && cd 项目名 && uv add 包名",
+    "keywords": [
+      "uvinit",
+      "uvadd"
+    ],
     "day": "2026-12-01"
   },
   {
@@ -78,6 +111,9 @@
     "kind": "command",
     "front": "用 uv 运行脚本（不手动激活 venv）",
     "back": "uv run script.py",
+    "keywords": [
+      "uvrun"
+    ],
     "day": "2026-12-01"
   },
   {
@@ -86,7 +122,10 @@
     "topic": "Python工具",
     "kind": "command",
     "front": "启动本地学习站点",
-    "back": "npm run dev（默认 http://localhost:5173）"
+    "back": "npm run dev（默认 http://localhost:5173）",
+    "keywords": [
+      "npmrundev"
+    ]
   },
   {
     "id": "m-011",
@@ -95,6 +134,9 @@
     "kind": "code",
     "front": "OpenAI 兼容端点客户端初始化（关键参数）",
     "back": "client = OpenAI(api_key=os.environ[\"QWEN_API_KEY\"], base_url=\"https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1\")",
+    "keywords": [
+      "baseurl"
+    ],
     "day": "2026-12-01"
   },
   {
@@ -104,6 +146,10 @@
     "kind": "code",
     "front": "开启流式输出",
     "back": "client.chat.completions.create(..., stream=True)",
+    "keywords": [
+      "stream=true",
+      "stream"
+    ],
     "day": "2026-12-02"
   },
   {
@@ -113,6 +159,9 @@
     "kind": "code",
     "front": "从流式 chunk 里取正文",
     "back": "chunk.choices[0].delta.content",
+    "keywords": [
+      "delta"
+    ],
     "day": "2026-12-02"
   },
   {
@@ -122,6 +171,9 @@
     "kind": "code",
     "front": "把上一轮回答加入对话历史",
     "back": "messages.append({\"role\": \"assistant\", \"content\": resp.choices[0].message.content})",
+    "keywords": [
+      "assistant"
+    ],
     "day": "2026-12-02"
   }
 ]

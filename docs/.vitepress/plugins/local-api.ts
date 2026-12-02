@@ -137,8 +137,33 @@ export function localApi(dataFile: string): Plugin {
         if (req.method === 'POST') {
           body(req)
             .then((b) => {
+              // 新增题目
+              if (b.question) {
+                const q = b.question
+                if (!q.type || !String(q.question || '').trim() || q.answer === undefined) {
+                  send(res, 400, { error: 'type / question / answer 必填' })
+                  return
+                }
+                const cur = read()
+                const rec = {
+                  id: q.id || `q-custom-${Date.now()}`,
+                  type: ['choice', 'fill', 'code'].includes(q.type) ? q.type : 'fill',
+                  question: String(q.question).trim(),
+                  ...(q.options ? { options: q.options } : {}),
+                  ...(q.code ? { code: String(q.code) } : {}),
+                  answer: q.answer,
+                  ...(q.accept ? { accept: q.accept } : {}),
+                  ...(q.explanation ? { explanation: String(q.explanation) } : {}),
+                  createdAt: new Date().toISOString(),
+                }
+                cur.questions.push(rec)
+                writeJson(file, cur)
+                send(res, 200, { ok: true, record: rec })
+                return
+              }
+              // 提交记录
               if (!b.records || typeof b.records !== 'object') {
-                send(res, 400, { error: 'records 必须为对象' })
+                send(res, 400, { error: '需要 records 对象或 question 对象' })
                 return
               }
               const cur = read()
@@ -166,6 +191,35 @@ export function localApi(dataFile: string): Plugin {
         if (req.method === 'POST') {
           body(req)
             .then((b) => {
+              // 新增记忆条目
+              if (b.action === 'create' && b.item) {
+                const it = b.item
+                if (!String(it.front || '').trim() || !String(it.back || '').trim()) {
+                  send(res, 400, { error: 'front / back 必填' })
+                  return
+                }
+                const items = readJson<any[]>(itemsFile, [])
+                const maxN = items.reduce((m, x) => {
+                  const n = parseInt(String(x.id || '').replace(/^m-/, ''), 10)
+                  return Number.isFinite(n) ? Math.max(m, n) : m
+                }, 0)
+                const rec = {
+                  id: `m-${String(maxN + 1).padStart(3, '0')}`,
+                  phase: String(it.phase || '12月 · LLM基础').trim(),
+                  topic: String(it.topic || '自建').trim(),
+                  kind: ['concept', 'command', 'code'].includes(it.kind) ? it.kind : 'concept',
+                  front: String(it.front).trim(),
+                  back: String(it.back).trim(),
+                  keywords: Array.isArray(it.keywords) ? it.keywords.map(String).filter(Boolean) : [],
+                  ...(it.day ? { day: String(it.day) } : {}),
+                  createdAt: new Date().toISOString(),
+                }
+                items.push(rec)
+                writeJson(itemsFile, items)
+                send(res, 200, { ok: true, record: rec })
+                return
+              }
+              // 答题判分后的状态更新
               if (!b.id || !['new', 'fuzzy', 'known'].includes(b.status)) {
                 send(res, 400, { error: '需要 id 与 status(new|fuzzy|known)' })
                 return

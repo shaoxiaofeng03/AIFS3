@@ -8,6 +8,7 @@ type Item = {
   kind: 'concept' | 'command' | 'code'
   front: string
   back: string
+  keywords?: string[]
   day?: string
 }
 type Progress = Record<string, { status: 'new' | 'fuzzy' | 'known'; reviews: number; lastReviewed: string }>
@@ -19,7 +20,14 @@ const topic = ref('')
 const statusFilter = ref('')
 const keyword = ref('')
 const day = ref<string>('')
-const opened = ref<Record<string, boolean>>({})
+
+const inputs = ref<Record<string, string>>({})
+const attempts = ref<Record<string, { tries: number; misses: number; done: boolean; correct: boolean }>>({})
+const revealed = ref<Record<string, boolean>>({})
+
+const showAdd = ref(false)
+const addForm = ref({ kind: 'concept', phase: '12月 · LLM基础', topic: '', front: '', back: '', keywords: '', day: '' })
+const addMsg = ref('')
 
 async function load() {
   try {
@@ -32,7 +40,6 @@ async function load() {
   }
 }
 onMounted(() => {
-  // 仅在客户端读取 URL 参数（SSR 安全）
   try {
     const d = new URLSearchParams(window.location.search).get('day')
     if (d) day.value = d
@@ -41,6 +48,93 @@ onMounted(() => {
   }
   load()
 })
+
+function normalize(s: string): string {
+  return s.trim().toLowerCase().replace(/[\s，。,.、！？!?：:；;（）()【】\[\]"'“”‘’]/g, '')
+}
+
+function matches(item: Item, input: string): boolean {
+  const n = normalize(input)
+  if (!n) return false
+  const kw = (item.keywords || []).map(normalize).filter(Boolean)
+  if (kw.length) return kw.some((k) => n.includes(k))
+  const back = normalize(item.back)
+  return back.includes(n) || n.includes(back)
+}
+
+async function submitAnswer(item: Item) {
+  const input = inputs.value[item.id] || ''
+  if (!input.trim()) return
+  const st = attempts.value[item.id] || { tries: 0, misses: 0, done: false, correct: false }
+  const next = { ...st, tries: st.tries + 1 }
+  next.correct = matches(item, input)
+  if (!next.correct) next.misses++
+  next.done = true
+  attempts.value = { ...attempts.value, [item.id]: next }
+  revealed.value = { ...revealed.value, [item.id]: true }
+  let status: 'new' | 'fuzzy' | 'known' = 'new'
+  if (next.correct) status = next.misses === 0 ? 'known' : 'fuzzy'
+  try {
+    const r = await fetch('/api/memory', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: item.id, status }),
+    })
+    if (!r.ok) throw new Error()
+    progress.value = {
+      ...progress.value,
+      [item.id]: {
+        status,
+        reviews: (progress.value[item.id]?.reviews || 0) + 1,
+        lastReviewed: new Date().toISOString(),
+      },
+    }
+  } catch {
+    /* dev 模式下才能写文件 */
+  }
+}
+
+function retryItem(item: Item) {
+  attempts.value = {
+    ...attempts.value,
+    [item.id]: { tries: 0, misses: 0, done: false, correct: false },
+  }
+  inputs.value = { ...inputs.value, [item.id]: '' }
+  revealed.value = { ...revealed.value, [item.id]: false }
+}
+
+async function createItem() {
+  addMsg.value = ''
+  const f = addForm.value
+  if (!f.front.trim() || !f.back.trim()) {
+    addMsg.value = '正面和背面都要填'
+    return
+  }
+  try {
+    const r = await fetch('/api/memory', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'create',
+        item: {
+          kind: f.kind,
+          phase: f.phase,
+          topic: f.topic,
+          front: f.front,
+          back: f.back,
+          keywords: f.keywords.split(/[,，]/).map((s) => s.trim()).filter(Boolean),
+          day: f.day || undefined,
+        },
+      }),
+    })
+    if (!r.ok) throw new Error()
+    addMsg.value = '✓ 已保存'
+    addForm.value = { ...addForm.value, front: '', back: '', keywords: '' }
+    await load()
+  } catch {
+    addMsg.value = '保存失败：需在 npm run dev 模式下使用'
+  }
+}
 
 const phases = computed(() => [...new Set(items.value.map((i) => i.phase).filter(Boolean))].sort())
 const topics = computed(() => [...new Set(items.value.map((i) => i.topic).filter(Boolean))].sort())
@@ -54,9 +148,9 @@ const filtered = computed(() =>
       if (!statusFilter.value) return true
       const s = progress.value[i.id]?.status || 'new'
       if (statusFilter.value === 'due') {
-        const s2 = progress.value[i.id]
-        if (!s2 || s2.status !== 'known') return true
-        const days = (Date.now() - new Date(s2.lastReviewed).getTime()) / 86400000
+        const p = progress.value[i.id]
+        if (!p || p.status !== 'known') return true
+        const days = (Date.now() - new Date(p.lastReviewed).getTime()) / 86400000
         return days >= 7
       }
       return s === statusFilter.value
@@ -84,24 +178,6 @@ function label(s: string): string {
   return s === 'known' ? '掌握' : s === 'fuzzy' ? '模糊' : '陌生'
 }
 
-function toggle(i: Item) {
-  opened.value[i.id] = !opened.value[i.id]
-}
-
-async function mark(i: Item, s: 'new' | 'fuzzy' | 'known') {
-  try {
-    const r = await fetch('/api/memory', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id: i.id, status: s }),
-    })
-    if (!r.ok) throw new Error()
-    progress.value = { ...progress.value, [i.id]: { status: s, reviews: (progress.value[i.id]?.reviews || 0) + 1, lastReviewed: new Date().toISOString() } }
-  } catch {
-    /* dev 模式下才能写入 */
-  }
-}
-
 function resetDay() {
   day.value = ''
 }
@@ -115,6 +191,29 @@ function resetDay() {
       <span>模糊 <b>{{ stats.fuzzy }}</b></span>
       <div class="mem-progress"><div class="mem-progress-in" :style="{ width: stats.rate + '%' }"></div></div>
       <span>{{ stats.rate }}%</span>
+      <button class="ci-btn ghost sm" style="margin-left: auto" @click="showAdd = !showAdd">
+        {{ showAdd ? '收起' : '+ 添加记忆条目' }}
+      </button>
+    </div>
+
+    <div v-if="showAdd" class="mem-add">
+      <div class="mem-add-row">
+        <select v-model="addForm.kind">
+          <option value="concept">概念</option>
+          <option value="command">命令</option>
+          <option value="code">代码</option>
+        </select>
+        <input v-model="addForm.phase" placeholder="阶段（如 12月 · LLM基础）" />
+        <input v-model="addForm.topic" placeholder="主题（如 Python工具）" />
+        <input v-model="addForm.day" placeholder="关联日期（可选，YYYY-MM-DD）" />
+      </div>
+      <input v-model="addForm.front" class="mem-add-full" placeholder="正面：问题 / 命令描述（必填）" />
+      <textarea v-model="addForm.back" class="mem-add-full" rows="2" placeholder="背面：答案 / 解释（必填）"></textarea>
+      <input v-model="addForm.keywords" class="mem-add-full" placeholder="判分关键词，逗号分隔（如：首字延迟,time to first token）" />
+      <div class="mem-add-row">
+        <button class="ci-btn sm" @click="createItem">保存条目</button>
+        <span class="ci-msg">{{ addMsg }}</span>
+      </div>
     </div>
 
     <div class="mem-filters">
@@ -140,14 +239,26 @@ function resetDay() {
           <span class="mem-st">{{ label(statusOf(i)) }}</span>
         </div>
         <div class="mem-front">{{ i.front }}</div>
-        <div v-if="opened[i.id]" class="mem-back">{{ i.back }}</div>
-        <div class="mem-actions">
-          <button v-if="!opened[i.id]" class="ci-btn ghost sm" @click="toggle(i)">看答案</button>
-          <button v-else class="ci-btn ghost sm" @click="toggle(i)">收起</button>
-          <button class="mem-mark" :class="{ on: statusOf(i) === 'new' }" @click="mark(i, 'new')">陌生</button>
-          <button class="mem-mark" :class="{ on: statusOf(i) === 'fuzzy' }" @click="mark(i, 'fuzzy')">模糊</button>
-          <button class="mem-mark" :class="{ on: statusOf(i) === 'known' }" @click="mark(i, 'known')">掌握</button>
+
+        <div class="mem-answer">
+          <input
+            v-model="inputs[i.id]"
+            class="pq-input"
+            placeholder="写出你的答案，答对自动判定"
+            :disabled="attempts[i.id]?.done"
+            @keydown.enter="submitAnswer(i)"
+          />
+          <button v-if="!attempts[i.id]?.done" class="ci-btn sm" :disabled="!inputs[i.id]?.trim()" @click="submitAnswer(i)">
+            提交答案
+          </button>
+          <button v-else class="ci-btn ghost sm" @click="retryItem(i)">再试一次</button>
         </div>
+
+        <div v-if="attempts[i.id]?.done" class="mem-result" :class="attempts[i.id]?.correct ? 'ok' : 'bad'">
+          {{ attempts[i.id]?.correct ? (attempts[i.id]?.misses ? '✓ 对了（试错后答对 → 模糊）' : '✓ 一次答对 → 掌握') : '✗ 再想想，答案如下' }}
+        </div>
+
+        <div v-if="revealed[i.id]" class="mem-back">{{ i.back }}</div>
       </div>
     </div>
   </div>

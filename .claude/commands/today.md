@@ -28,7 +28,7 @@ description: 生成今日详细学习任务卡（docs/days/YYYY-MM-DD.md）
    - **代码产物**列表
    - 末尾 `<Checkin date="YYYY-MM-DD" />`
 5. 生成当日练习：写 `docs/public/data/practice/YYYY-MM-DD.json`，共 8 题（4 单选 + 2 填空 + 2 代码填空），紧扣当天概念，每题带 explanation；格式参考已有文件（questions / records）。若文件已存在，只补缺失题目，绝不覆盖 records。
-6. 追加当日记忆条目：向 `docs/public/data/memory/items.json` 追加 3–6 条（concept / command / code），字段 phase / topic / kind / front / back / day；按 front 去重，id 沿用 m- 前缀自增；不删改已有条目。
+6. 追加当日记忆条目：向 `docs/public/data/memory/items.json` 追加 3–6 条（concept / command / code），字段 phase / topic / kind / front / back / **keywords** / day。keywords 是自动判分关键词（1–3 个，取答案里最核心的词，命令类用去空格的完整命令，如 "uvinit"）；按 front 去重，id 沿用 m- 前缀自增；不删改已有条目。
 7. 更新 `PROGRESS.md`：追加当日条目（任务卡摘要 + 待填写的完成情况）。若当日条目已存在，不要重复追加，只更新未填部分。
 8. 若昨天有未完成任务（查 PROGRESS/checkin），在今日卡开头加"补欠账"小节，压缩今日新内容。
 

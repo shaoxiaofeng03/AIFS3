@@ -4,7 +4,12 @@
       "id": "d2-q1",
       "type": "choice",
       "question": "流式输出主要优化的是什么？",
-      "options": ["请求总耗时", "首字延迟（首 token 到达时间）", "token 费用", "回答准确率"],
+      "options": [
+        "请求总耗时",
+        "首字延迟（首 token 到达时间）",
+        "token 费用",
+        "回答准确率"
+      ],
       "answer": 1,
       "explanation": "流式让用户更早看到内容；总耗时基本不变，优化的是感知等待。"
     },
@@ -12,7 +17,12 @@
       "id": "d2-q2",
       "type": "choice",
       "question": "多轮对话中\"模型记得上一轮\"的本质是？",
-      "options": ["模型内部自动记忆", "每轮请求把全部历史 messages 重新发给模型", "服务端建立了会话", "模型在回答时被微调"],
+      "options": [
+        "模型内部自动记忆",
+        "每轮请求把全部历史 messages 重新发给模型",
+        "服务端建立了会话",
+        "模型在回答时被微调"
+      ],
       "answer": 1,
       "explanation": "API 无状态，\"记忆\"是客户端重发历史模拟出来的。"
     },
@@ -20,7 +30,12 @@
       "id": "d2-q3",
       "type": "choice",
       "question": "随着对话轮数增加，prompt_tokens 通常会？",
-      "options": ["保持不变", "随轮数增长", "逐轮递减", "完全随机"],
+      "options": [
+        "保持不变",
+        "随轮数增长",
+        "逐轮递减",
+        "完全随机"
+      ],
       "answer": 1,
       "explanation": "历史越积越多，每轮输入随之增长——成本和上下文窗口管理的起点。"
     },
@@ -28,7 +43,12 @@
       "id": "d2-q4",
       "type": "choice",
       "question": "把上一轮模型的回答放进历史，role 应该用？",
-      "options": ["user", "system", "assistant", "tool"],
+      "options": [
+        "user",
+        "system",
+        "assistant",
+        "tool"
+      ],
       "answer": 2,
       "explanation": "模型的回答以 assistant 角色回填到 messages。"
     },
@@ -37,7 +57,10 @@
       "type": "fill",
       "question": "开启流式输出的参数：client.chat.completions.create(..., ____=True)",
       "answer": "stream",
-      "accept": ["stream=True", "stream = True"],
+      "accept": [
+        "stream=True",
+        "stream = True"
+      ],
       "explanation": "stream=True 后返回迭代器，逐个 chunk 输出。"
     },
     {
@@ -64,5 +87,46 @@
       "explanation": "历史里模型的回答用 assistant 角色，下一轮请求才能\"看到\"它。"
     }
   ],
-  "records": {}
+  "records": {
+    "d2-q1": {
+      "value": 1,
+      "correct": true,
+      "submittedAt": "2026-12-02T02:58:50.917Z"
+    },
+    "d2-q2": {
+      "value": 1,
+      "correct": true,
+      "submittedAt": "2026-12-02T02:58:50.917Z"
+    },
+    "d2-q3": {
+      "value": 1,
+      "correct": true,
+      "submittedAt": "2026-12-02T02:58:50.918Z"
+    },
+    "d2-q4": {
+      "value": 2,
+      "correct": true,
+      "submittedAt": "2026-12-02T02:58:50.918Z"
+    },
+    "d2-q5": {
+      "value": "stream",
+      "correct": true,
+      "submittedAt": "2026-12-02T02:58:50.918Z"
+    },
+    "d2-q6": {
+      "value": "delta",
+      "correct": true,
+      "submittedAt": "2026-12-02T02:58:50.918Z"
+    },
+    "d2-q7": {
+      "value": "flush",
+      "correct": true,
+      "submittedAt": "2026-12-02T02:58:50.918Z"
+    },
+    "d2-q8": {
+      "value": "assistant",
+      "correct": true,
+      "submittedAt": "2026-12-02T02:58:50.918Z"
+    }
+  }
 }
