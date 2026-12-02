@@ -50,7 +50,7 @@ export default defineConfig({
       { text: '首页', link: '/' },
       { text: '路线图', link: '/roadmap' },
       { text: '每周计划', link: weekItems[0]?.link ?? '/weeks/week-01' },
-      { text: '每日任务', link: dayItems[0]?.link ?? '/days/2026-12-01' },
+      { text: '学习任务', link: dayItems[0]?.link ?? '/days/2026-12-01' },
       { text: '记忆', link: '/memory' },
       { text: '练习', link: '/practice' },
       { text: '资源手册', link: '/handbook' },

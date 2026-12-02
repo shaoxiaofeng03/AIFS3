@@ -23,6 +23,7 @@ const loaded = ref(false)
 
 const showAdd = ref(false)
 const addMsg = ref('')
+const memMsg = ref<Record<string, string>>({})
 const addForm = ref({
   type: 'choice',
   question: '',
@@ -87,6 +88,46 @@ function submit() {
 function retry() {
   submitted.value = false
   results.value = {}
+}
+
+function extractKeywords(q: Q): string[] {
+  if (q.type === 'choice') {
+    const opt = String(q.options?.[Number(q.answer)] ?? '')
+    return opt
+      .replace(/[（）()]/g, ' ')
+      .split(/[\s,，、;；:：]+/)
+      .filter((s) => s.length >= 2)
+      .slice(0, 3)
+  }
+  return [String(q.answer)]
+}
+
+async function addToMemory(q: Q) {
+  memMsg.value[q.id] = ''
+  const correctText =
+    q.type === 'choice' ? String(q.options?.[Number(q.answer)] ?? '') : String(q.answer)
+  try {
+    const r = await fetch('/api/memory', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'create',
+        item: {
+          kind: 'concept',
+          phase: '12月 · LLM基础',
+          topic: '错题沉淀',
+          front: `[${props.date.slice(5)}] ${q.question}`,
+          back: `正确答案：${correctText}${q.explanation ? '\n' + q.explanation : ''}`,
+          keywords: extractKeywords(q),
+          day: props.date,
+        },
+      }),
+    })
+    if (!r.ok) throw new Error()
+    memMsg.value[q.id] = '✓ 已加入记忆'
+  } catch {
+    memMsg.value[q.id] = '加入失败：需 npm run dev 模式'
+  }
 }
 
 async function createQuestion() {
@@ -228,6 +269,10 @@ const correctCount = computed(
         </div>
 
         <div v-if="submitted && q.explanation" class="pq-exp">解析：{{ q.explanation }}</div>
+        <div v-if="submitted && results[q.id] && !results[q.id]?.correct" class="pq-mem">
+          <button class="ci-btn ghost sm" @click="addToMemory(q)">加入记忆</button>
+          <span class="ci-msg">{{ memMsg[q.id] }}</span>
+        </div>
       </div>
 
       <div class="practice-actions">

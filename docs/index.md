@@ -32,6 +32,10 @@ features:
     linkText: 打开手册
 ---
 
+## 今日学习台
+
+<TodayBoard />
+
 ## 今日打卡
 
 <Checkin />

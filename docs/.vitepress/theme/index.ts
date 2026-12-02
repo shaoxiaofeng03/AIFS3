@@ -9,6 +9,7 @@ import DayPractice from './components/DayPractice.vue'
 import DayMemory from './components/DayMemory.vue'
 import MemoryBoard from './components/MemoryBoard.vue'
 import PracticeBoard from './components/PracticeBoard.vue'
+import TodayBoard from './components/TodayBoard.vue'
 import './custom.css'
 
 export default {
@@ -23,5 +24,6 @@ export default {
     app.component('DayMemory', DayMemory)
     app.component('MemoryBoard', MemoryBoard)
     app.component('PracticeBoard', PracticeBoard)
+    app.component('TodayBoard', TodayBoard)
   },
 } satisfies Theme

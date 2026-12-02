@@ -214,6 +214,11 @@ export function localApi(dataFile: string): Plugin {
                   ...(it.day ? { day: String(it.day) } : {}),
                   createdAt: new Date().toISOString(),
                 }
+                const dup = items.find((x: any) => x.front === rec.front)
+                if (dup) {
+                  send(res, 200, { ok: true, record: dup, duplicated: true })
+                  return
+                }
                 items.push(rec)
                 writeJson(itemsFile, items)
                 send(res, 200, { ok: true, record: rec })
