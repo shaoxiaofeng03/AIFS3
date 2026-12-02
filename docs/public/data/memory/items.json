@@ -175,5 +175,82 @@
       "assistant"
     ],
     "day": "2026-12-02"
+  },
+  {
+    "phase": "12月 · LLM基础",
+    "topic": "Python基础",
+    "kind": "concept",
+    "front": "Python 字典的创建与取值怎么写？",
+    "back": "创建：d = {\"role\": \"user\"}；取值：d[\"role\"]；带默认值：d.get(\"role\", \"默认\")。",
+    "keywords": [
+      "role",
+      "字典"
+    ],
+    "day": "2026-12-02",
+    "id": "m-015"
+  },
+  {
+    "phase": "12月 · LLM基础",
+    "topic": "Python基础",
+    "kind": "concept",
+    "front": "Python 字符串格式化推荐写法？",
+    "back": "f-string：f\"你好，{name}\"，{} 内可直接写变量或表达式。",
+    "keywords": [
+      "{name}"
+    ],
+    "day": "2026-12-02",
+    "id": "m-016"
+  },
+  {
+    "phase": "12月 · LLM基础",
+    "topic": "Python基础",
+    "kind": "concept",
+    "front": "列表推导式怎么写？举例把列表每个元素乘 2。",
+    "back": "[x * 2 for x in nums]",
+    "keywords": [
+      "for",
+      "推导"
+    ],
+    "day": "2026-12-02",
+    "id": "m-017"
+  },
+  {
+    "phase": "12月 · LLM基础",
+    "topic": "Python基础",
+    "kind": "command",
+    "front": "不用 uv 时，创建并激活 venv 的命令",
+    "back": "python -m venv .venv && source .venv/bin/activate",
+    "keywords": [
+      "venv",
+      "activate"
+    ],
+    "day": "2026-12-02",
+    "id": "m-018"
+  },
+  {
+    "phase": "12月 · LLM基础",
+    "topic": "Python基础",
+    "kind": "code",
+    "front": "Python 读取环境变量（如 API key）",
+    "back": "import os; os.environ[\"QWEN_API_KEY\"]",
+    "keywords": [
+      "environ",
+      "getenv"
+    ],
+    "day": "2026-12-02",
+    "id": "m-019"
+  },
+  {
+    "phase": "12月 · LLM基础",
+    "topic": "Python基础",
+    "kind": "concept",
+    "front": "Python 异常处理的结构？",
+    "back": "try: 可能出错的代码 / except 异常类型 as e: 处理 / finally: 收尾。",
+    "keywords": [
+      "except",
+      "try"
+    ],
+    "day": "2026-12-02",
+    "id": "m-020"
   }
 ]

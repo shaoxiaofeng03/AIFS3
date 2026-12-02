@@ -85,6 +85,91 @@
       "code": "resp = client.chat.completions.create(model=MODEL, messages=messages)\nreply = resp.choices[0].message.content\nmessages.append({\"role\": \"____\", \"content\": reply})",
       "answer": "assistant",
       "explanation": "历史里模型的回答用 assistant 角色，下一轮请求才能\"看到\"它。"
+    },
+    {
+      "type": "choice",
+      "question": "Python 中定义字典（dict）的正确写法是？",
+      "options": [
+        "{\"role\": \"user\"}",
+        "{\"role\" = \"user\"}",
+        "[\"role\": \"user\"]",
+        "(\"role\": \"user\")"
+      ],
+      "answer": 0,
+      "explanation": "字典用花括号，键值对用冒号分隔；= 是赋值不是映射。",
+      "id": "ai-1796181900809-1"
+    },
+    {
+      "type": "choice",
+      "question": "字符串格式化，现代 Python 推荐哪种写法？",
+      "options": [
+        "f\"你好，{name}\"",
+        "\"你好，\" + name",
+        "\"你好，%s\" % name",
+        "\"你好，{}\".format(name)"
+      ],
+      "answer": 0,
+      "explanation": "f-string 可读性最好、性能也最好（Python 3.6+）。",
+      "id": "ai-1796181900809-2"
+    },
+    {
+      "type": "choice",
+      "question": "for i in range(3) 中 i 的取值是？",
+      "options": [
+        "0, 1, 2",
+        "1, 2, 3",
+        "0, 1, 2, 3",
+        "1, 2"
+      ],
+      "answer": 0,
+      "explanation": "range(n) 左闭右开，从 0 开始到 n-1。",
+      "id": "ai-1796181900809-3"
+    },
+    {
+      "type": "choice",
+      "question": "[x * 2 for x in range(3)] 的结果是？",
+      "options": [
+        "[0, 2, 4]",
+        "[2, 4, 6]",
+        "[0, 1, 2]",
+        "[0, 2]"
+      ],
+      "answer": 0,
+      "explanation": "列表推导式：对 0、1、2 分别乘 2。",
+      "id": "ai-1796181900809-4"
+    },
+    {
+      "type": "fill",
+      "question": "定义函数的关键字是 ____",
+      "answer": "def",
+      "explanation": "def 函数名(参数): 后接函数体。",
+      "id": "ai-1796181900809-5"
+    },
+    {
+      "type": "fill",
+      "question": "捕获异常：try / ____ / finally",
+      "answer": "except",
+      "accept": [
+        "except:"
+      ],
+      "explanation": "try 包裹可能出错的代码，except 捕获异常。",
+      "id": "ai-1796181900809-6"
+    },
+    {
+      "type": "code",
+      "question": "补全列表推导式（对每个 n 乘 2）：",
+      "code": "nums = [1, 2, 3]\ndoubled = [n * 2 ____ n in nums]",
+      "answer": "for",
+      "explanation": "列表推导式语法：[表达式 for 变量 in 可迭代对象]。",
+      "id": "ai-1796181900809-7"
+    },
+    {
+      "type": "code",
+      "question": "补全 f-string 内嵌变量：",
+      "code": "name = \"sky\"\nprint(f\"你好，____\")",
+      "answer": "{name}",
+      "explanation": "f-string 中用 {} 内嵌变量或表达式。",
+      "id": "ai-1796181900809-8"
     }
   ],
   "records": {
