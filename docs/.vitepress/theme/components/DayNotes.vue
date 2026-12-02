@@ -19,9 +19,24 @@ const TYPES = [
 ] as const
 
 async function load() {
+  // 优先走本地 API（dev 模式，永远返回真 JSON）
+  try {
+    const r = await fetch(`/api/notes?date=${props.date}`)
+    if (r.ok) {
+      const ct = r.headers.get('content-type') || ''
+      if (ct.includes('json')) {
+        notes.value = await r.json()
+        return
+      }
+    }
+  } catch {
+    /* dev API 不可用，走静态文件回退 */
+  }
+  // 回退：静态构建产物（必须校验 content-type，避免 SPA 回退的 HTML 冒充成功）
   try {
     const r = await fetch(`/data/notes/${props.date}.json?t=${Date.now()}`)
-    notes.value = r.ok ? await r.json() : []
+    const ct = r.headers.get('content-type') || ''
+    notes.value = r.ok && ct.includes('json') ? await r.json() : []
   } catch {
     notes.value = []
   }
@@ -49,8 +64,10 @@ async function add() {
       body: JSON.stringify({ type: type.value, text: text.value.trim() }),
     })
     if (!r.ok) throw new Error()
+    const j = await r.json()
+    if (j.record) notes.value = [...notes.value, j.record] // 立即显示，不等重新拉取
     text.value = ''
-    await load()
+    await load() // 静默刷新兜底
     window.dispatchEvent(new Event('aifs-notes'))
   } catch {
     msg.value = '保存失败：需在 npm run dev 模式下使用'
@@ -65,6 +82,7 @@ async function remove(n: Note) {
   try {
     const r = await fetch(`/api/notes?date=${props.date}&id=${n.id}`, { method: 'DELETE' })
     if (!r.ok) throw new Error()
+    notes.value = notes.value.filter((x) => x.id !== n.id) // 立即移除
     await load()
   } catch {
     msg.value = '删除失败：需在 npm run dev 模式下使用'
